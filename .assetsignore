@@ -1,0 +1,15 @@
+# Exclude repository metadata, config, and unused legacy files from public static assets
+**/.git
+.git
+**/.DS_Store
+**/.wrangler
+.wrangler
+**/node_modules
+node_modules
+.gitignore
+.assetsignore
+wrangler.jsonc
+README.md
+logo
+package.json
+package-lock.json

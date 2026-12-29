@@ -1,6 +1,6 @@
 # Sagar Tamang | SEO Specialist in Nepal
 
-Open index.html directly or publish the root on GitHub Pages. All styles, fonts, images and scripts are local. No server or build is needed to run the site.
+Open index.html directly or deploy to Cloudflare Workers (`npx wrangler deploy`, configured via `wrangler.jsonc`). All styles, fonts, images and scripts are local. No server or build is needed to run the site.
 
 The form prepares a mailto draft. Visitors send it from their email app. Guide links add a request to the draft. Social profiles without URLs are inactive.
 

@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://sagar-tamang-portfolio.waiba223sagar.workers.dev/sitemap.xml
+Sitemap: https://sagartamang1.com.np/sitemap.xml

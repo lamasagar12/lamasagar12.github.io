@@ -78,12 +78,18 @@ window.addEventListener('scroll', () => {
   timelineProgress.style.height = `${progress * 100}%`;
 });
 
-// Seamless infinite slider loop for SEO Tools marquee (clones once with aria-hidden for clean SEO)
+// Seamless infinite slider loop for SEO Tools marquee (clones once with aria-hidden and non-heading tags for clean SEO)
 document.querySelectorAll('.tools-marquee-track').forEach((track) => {
   const group = track.querySelector('.tools-marquee-group');
   if (!group) return;
   const clone = group.cloneNode(true);
   clone.setAttribute('aria-hidden', 'true');
+  clone.querySelectorAll('h3').forEach((heading) => {
+    const label = document.createElement('div');
+    label.className = heading.className;
+    label.textContent = heading.textContent;
+    heading.replaceWith(label);
+  });
   track.appendChild(clone);
 });
 

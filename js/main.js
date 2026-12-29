@@ -234,7 +234,7 @@ contactForm.addEventListener('submit', event => {
   const subject = 'SEO enquiry: ' + (values.get('service') || 'General');
   const body = ['Name: ' + values.get('name'), 'Email: ' + values.get('email'),
     'Website: ' + (values.get('website') || '—'), '', values.get('message')].join('\r\n');
-  showToast('Send the draft in your mail app. If it doesn’t open, email waiba223sagar@gmail.com.');
+  showToast('Send the draft in your mail app. If it doesn’t open, email info@sagartamang1.com.np.');
   window.location.href = contactForm.action + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
 });
 

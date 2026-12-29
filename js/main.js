@@ -6,7 +6,7 @@ let themeTransitionTimer;
 function syncThemeUI() {
   const isDay = document.documentElement.classList.contains('light');
   if (navbarLogo) {
-    navbarLogo.src = isDay ? 'logo/logo.png' : 'logo/logowhite.png';
+    navbarLogo.src = isDay ? 'assets/logo.webp' : 'assets/logowhite.webp';
   }
   if (themeToggle) {
     themeToggle.setAttribute('aria-pressed', String(isDay));
@@ -54,7 +54,7 @@ const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 // Scroll reveal & skill bar animation
-const revealObserver = new IntersectionObserver((entries) => {
+const revealObserver = window.IntersectionObserver && new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {
       entry.target.classList.add('visible');
@@ -65,7 +65,7 @@ const revealObserver = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.12 });
 
-document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+document.querySelectorAll('.reveal').forEach((el) => revealObserver ? revealObserver.observe(el) : el.classList.add("visible"));
 
 // Scroll-drawn timeline progress line
 const timelineWrapper = document.querySelector('.timeline-wrapper');
@@ -88,17 +88,33 @@ document.querySelectorAll('.tools-marquee-track').forEach((track) => {
 });
 
 // Project filter tabs
+const filterMotion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+const filterAnimations = new Map();
 const filterBtns = document.querySelectorAll('.filter-btn');
 const projectCards = document.querySelectorAll('.project-card');
 filterBtns.forEach((btn) => {
+  btn.setAttribute('aria-pressed', btn.classList.contains('active'));
   btn.addEventListener('click', () => {
+    if (btn.classList.contains('active')) return;
+    filterAnimations.forEach(animation => animation.cancel());
+    filterAnimations.clear();
+    let position = 0;
     filterBtns.forEach((b) => b.classList.remove('active'));
     btn.classList.add('active');
+    filterBtns.forEach(item => item.setAttribute('aria-pressed', item === btn));
     const filter = btn.dataset.filter;
     projectCards.forEach((card) => {
       const cats = (card.dataset.category || '').split(' ');
       if (filter === 'all' || cats.includes(filter)) {
         card.classList.remove('hidden');
+        if (filterMotion.matches && card.animate) {
+          const animation = card.animate([
+            {opacity: 0, translate: '0 10px'},
+            {opacity: 1, translate: '0 0'}
+          ], {duration: 280, delay: position++ * 40, easing: 'ease-out', fill: 'backwards'});
+          filterAnimations.set(card, animation);
+          animation.onfinish = () => filterAnimations.delete(card);
+        }
       } else {
         card.classList.add('hidden');
       }
@@ -116,8 +132,10 @@ const modalClose = document.getElementById('modalClose');
 const modalCta = document.getElementById('modalCta');
 const serviceSelect = document.getElementById('service');
 
+let modalTrigger;
 function closeProjectModal() {
-  if (!projectModal) return;
+  if (!projectModal || projectModal.classList.contains('hidden')) return;
+  modalTrigger?.focus({preventScroll:true});
   projectModal.classList.add('hidden');
   projectModal.classList.remove('flex');
   document.body.style.overflow = '';
@@ -144,6 +162,8 @@ document.querySelectorAll('.view-project-btn').forEach((btn) => {
     projectModal.classList.remove('hidden');
     projectModal.classList.add('flex');
     document.body.style.overflow = 'hidden';
+    modalTrigger = btn;
+    modalClose.focus();
   });
 });
 
@@ -164,7 +184,17 @@ if (modalCta) {
   });
 }
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeProjectModal();
+  if (e.key === 'Escape') {
+    closeProjectModal();
+    if (!mobileMenu.classList.contains('hidden')) {
+      menuBtn.click();
+      menuBtn.focus();
+    }
+  }
+  if (e.key === 'Tab' && !projectModal.classList.contains('hidden')) {
+    e.preventDefault();
+    (document.activeElement === modalClose ? modalCta : modalClose).focus();
+  }
 });
 
 // Toast helper
@@ -183,23 +213,30 @@ function showToast(msg) {
 // Click-to-copy contact helper
 window.copyText = function (text, message) {
   if (navigator.clipboard) {
-    navigator.clipboard.writeText(text).then(() => showToast(message));
+    navigator.clipboard.writeText(text).then(() => showToast(message)).catch(() => showToast(text));
   } else {
     showToast(text);
   }
 };
 
-// Contact form demo submit
+// Prepare a draft locally. Only the visitor's mail app can send it.
 const contactForm = document.getElementById('contactForm');
-if (contactForm) {
-  contactForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const nameInput = document.getElementById('name');
-    const sender = nameInput && nameInput.value.trim() ? `, ${nameInput.value.trim()}` : '';
-    showToast(`Thanks${sender}! Your SEO enquiry has been prepared.`);
-    contactForm.reset();
+document.querySelectorAll('.blog-card a[href="#contact"]').forEach(link => {
+  link.addEventListener('click', () => {
+    const field = contactForm.elements.message;
+    const request = 'Please send me the guide: ' + link.closest('article').querySelector('h3').textContent.trim();
+    if (!field.value.includes(request)) field.value = [field.value.trim(), request].filter(Boolean).join('\n');
   });
-}
+});
+contactForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const values = new FormData(contactForm);
+  const subject = 'SEO enquiry: ' + (values.get('service') || 'General');
+  const body = ['Name: ' + values.get('name'), 'Email: ' + values.get('email'),
+    'Website: ' + (values.get('website') || '—'), '', values.get('message')].join('\r\n');
+  showToast('Send the draft in your mail app. If it doesn’t open, email waiba223sagar@gmail.com.');
+  window.location.href = contactForm.action + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+});
 
 // =========================================================
 // Interactive Himalayan Night Sky Canvas + Shooting Stars

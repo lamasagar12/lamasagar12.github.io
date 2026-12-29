@@ -1,0 +1,6 @@
+semrush.svg  https://www.semrush.com/__static__/favicon.37cab19e6995.svg
+search-console.svg  https://gstatic.com/search-console/scfe/logo_search_console.svg
+chatgpt.svg  https://chatgpt.com/cdn/assets/startup-v2/optimized/assets/favicon.6a33781f61.svg
+ahrefs.svg  https://static.ahrefs.com/favicon.svg
+business-profile.svg  https://www.gstatic.com/images/branding/productlogos/google_my_business/v7/192px.svg
+claude.svg  https://claude.com/icon.svg

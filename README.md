@@ -1,12 +1,7 @@
-# Sagar Tamang — SEO Specialist Portfolio (v3)
+# Sagar Tamang | SEO Specialist in Nepal
 
-## Folder Structure
-- `index.html` — Semantic HTML5, Tailwind CSS CDN, JSON-LD Person schema, alternating Experience Timeline, and 8 original inline SVG SEO tool logos.
-- `css/style.css` — Ambient drifting dot-grid, floating glow orbs, rotating orbital ring, reveal transitions, and card hover effects.
-- `js/main.js` — Scroll-reveal animations, scroll-drawn timeline progress line, animated skill bars, project filters, click-to-copy contact buttons, and mobile navigation.
-- `logo/sagarlogo.png` — Portfolio brand logo and favicon.
-- `assets/` — Place your `Sagar_Tamang_SEO_CV.pdf` here.
-- `robots.txt` & `sitemap.xml` — Ready to update with your live domain.
+Open index.html directly or publish the root on GitHub Pages. All styles, fonts, images and scripts are local. No server or build is needed to run the site.
 
-## How to Deploy
-Upload the entire folder contents to Netlify, Vercel, GitHub Pages, or any static web host.
+The form prepares a mailto draft. Visitors send it from their email app. Guide links add a request to the draft. Social profiles without URLs are inactive.
+
+The utilities stylesheet is compiled with Tailwind CSS 3.4.17. Custom rules live in css/style.css. Font licenses are in assets. Tool logos are the brands’ own marks.

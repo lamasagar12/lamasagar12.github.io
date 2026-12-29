@@ -1,3 +1,15 @@
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../assets/plus-jakarta-sans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
 /* Custom ambient & interaction styles */
 .dot-grid {
   background-image: radial-gradient(rgba(96, 165, 250, 0.25) 1px, transparent 1px);
@@ -45,13 +57,29 @@
   to { transform: rotate(360deg); }
 }
 
-.floating-badge {
-  position: absolute;
-  animation: floatBadge 4.5s ease-in-out infinite;
+.hero-tool-ring { position:absolute; inset:0; }
+.hero-tool-ring li {
+  position:absolute;
+  width:clamp(42px, 13vw, 56px);
+  aspect-ratio:1;
+  display:grid;
+  place-items:center;
+  translate:-50% -50%;
+  animation:floatBadge 5s ease-in-out infinite;
 }
-.badge-1 { top: 6%; left: -12%; }
-.badge-2 { bottom: 16%; right: -12%; animation-delay: 1.2s; }
-.badge-3 { bottom: -2%; left: 6%; animation-delay: 2.2s; }
+.hero-tool-ring img { width:70%; height:70%; object-fit:contain; }
+.hero-tool-ring img[alt="Google Search Console"] { object-fit:cover; object-position:left; }
+.hero-tool-ring img[alt="ChatGPT"] { color-scheme:dark; }
+html.light .hero-tool-ring img[alt="ChatGPT"] { color-scheme:light; }
+.hero-tool-ring li:nth-child(1) { left:24%; top:6%; }
+.hero-tool-ring li:nth-child(2) { left:76%; top:6%; animation-delay:-1s; }
+.hero-tool-ring li:nth-child(3) { left:100%; top:50%; animation-delay:-2s; }
+.hero-tool-ring li:nth-child(4) { left:76%; top:95%; animation-delay:-3s; }
+.hero-tool-ring li:nth-child(5) { left:24%; top:95%; animation-delay:-4s; }
+.hero-tool-ring li:nth-child(6) { left:0; top:50%; animation-delay:-2.5s; }
+@media(max-width:380px) {
+  #home .relative:has(> .hero-tool-ring) { width:78vw; height:78vw; }
+}
 @keyframes floatBadge {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-10px); }
@@ -1083,3 +1111,82 @@ html.light .blog-card::after,
 html.light #skills article::after {
   background: radial-gradient(340px circle at var(--mx) var(--my), rgba(37, 99, 235, 0.08), transparent 62%);
 }
+
+section[id], main { scroll-margin-top: 65px; }
+#projectModal > div { max-height: calc(100dvh - 2rem); overflow-y: auto; }
+#toast { max-width: min(25rem, calc(100vw - 3rem)); pointer-events: none; }
+#toast.opacity-0 { visibility: hidden; }
+#mobileMenu { max-height: calc(100dvh - 65px); overflow-y: auto; }
+@media (prefers-reduced-motion: reduce) {
+  html.scroll-smooth { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+  .tools-marquee-group[aria-hidden] { display: none; }
+}
+
+/* Short entrances and feedback, without changing layout. */
+@keyframes portfolio-rise {
+  from { opacity: 0; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes portfolio-panel {
+  from { opacity: 0; transform: translateY(12px) scale(.975); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes portfolio-menu {
+  from { opacity: 0; translate: 0 -8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #home .reveal:first-child.visible:has(h1) {
+    transition: none;
+  }
+  #home .visible:has(> h1) > * {
+    animation: portfolio-rise .48s cubic-bezier(.22,1,.36,1) backwards;
+  }
+  #home .visible:has(> h1) > :nth-child(2) { animation-delay: 55ms; }
+  #home .visible:has(> h1) > :nth-child(3) { animation-delay: 95ms; }
+  #home .visible:has(> h1) > :nth-child(4) { animation-delay: 145ms; }
+  #home .visible:has(> h1) > :nth-child(5) { animation-delay: 195ms; }
+  #home .visible:has(> h1) > :nth-child(6) { animation-delay: 245ms; }
+  .service-card.reveal, .project-card.reveal {
+    transition: opacity .42s ease var(--entry-delay,0ms), transform .35s ease,
+      border-color .25s ease, box-shadow .25s ease;
+  }
+  #projectModal:not(.hidden) > div {
+    animation: portfolio-panel .26s cubic-bezier(.22,1,.36,1);
+  }
+  #mobileMenu:not(.hidden) { animation: portfolio-menu .2s ease-out; }
+  .faq-item[open] > p { animation: portfolio-rise .24s ease-out; }
+  :is(a,button) [data-icon="arrow-right"], [data-icon="send"],
+  .service-card [data-icon]:not([data-icon="check"]) {
+    transition: transform .22s ease-out;
+  }
+  :is(a,button):is(:hover,:focus-visible) [data-icon="arrow-right"] {
+    transform: translateX(3px);
+  }
+  button:is(:hover,:focus-visible) [data-icon="send"] {
+    transform: translate(2px,-2px);
+  }
+  @media (hover:hover) {
+    .service-card:hover [data-icon]:not([data-icon="check"]) {
+      transform: translateY(-2px) scale(1.12);
+    }
+  }
+  @media (min-width:1024px) {
+    .service-card:nth-child(3n+2), .project-card:nth-child(3n+2) { --entry-delay: 65ms; }
+    .service-card:nth-child(3n), .project-card:nth-child(3n) { --entry-delay: 130ms; }
+  }
+}
+
+.service-scene {
+  width: min(100%, 288px);
+  height: auto;
+  margin: 0 auto 1rem;
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .service-scene { transition: transform .32s ease-out; }
+  .service-card:hover .service-scene { transform: translateY(-3px) scale(1.035); }
+}
+
+.project-image { width:100%; height:auto; border-radius:.85rem; margin-bottom:1.2rem; }

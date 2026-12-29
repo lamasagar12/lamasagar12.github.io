@@ -1,0 +1,1085 @@
+/* Custom ambient & interaction styles */
+.dot-grid {
+  background-image: radial-gradient(rgba(96, 165, 250, 0.25) 1px, transparent 1px);
+  background-size: 28px 28px;
+  animation: drift 24s linear infinite;
+}
+
+@keyframes drift {
+  0% { background-position: 0 0; }
+  100% { background-position: 56px 56px; }
+}
+
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(110px);
+  opacity: 0.22;
+  animation: pulseOrb 10s ease-in-out infinite alternate;
+}
+.orb-1 {
+  width: 26rem;
+  height: 26rem;
+  background: #2563eb;
+  top: -6rem;
+  left: -6rem;
+}
+.orb-2 {
+  width: 24rem;
+  height: 24rem;
+  background: #0ea5e9;
+  bottom: 4rem;
+  right: -6rem;
+  animation-delay: 2s;
+}
+@keyframes pulseOrb {
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.15) translate(20px, -20px); }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 24s linear infinite;
+}
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.floating-badge {
+  position: absolute;
+  animation: floatBadge 4.5s ease-in-out infinite;
+}
+.badge-1 { top: 6%; left: -12%; }
+.badge-2 { bottom: 16%; right: -12%; animation-delay: 1.2s; }
+.badge-3 { bottom: -2%; left: 6%; animation-delay: 2.2s; }
+@keyframes floatBadge {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.skill-bar {
+  width: 0;
+  transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-card,
+.project-card,
+.blog-card {
+  padding: 1.75rem;
+  border-radius: 1.25rem;
+  background: rgba(17, 34, 64, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.service-card:hover,
+.project-card:hover,
+.blog-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(96, 165, 250, 0.45);
+  box-shadow: 0 14px 34px -12px rgba(37, 99, 235, 0.3);
+}
+
+.tool-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  background: rgba(17, 34, 64, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.tool-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(59, 130, 246, 0.5);
+  box-shadow: 0 12px 30px -10px rgba(37, 99, 235, 0.35);
+}
+
+/* Infinite SEO Tools Slider Loop (Marquee) */
+.tools-marquee {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding: 0.5rem 0;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+
+.tools-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.tools-marquee-group {
+  display: flex;
+  align-items: stretch;
+  gap: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+.marquee-left {
+  animation: toolsMarqueeLeft 32s linear infinite;
+}
+
+.marquee-right {
+  animation: toolsMarqueeRight 34s linear infinite;
+}
+
+.tools-marquee:hover .tools-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes toolsMarqueeLeft {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes toolsMarqueeRight {
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+.tool-slide-card {
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+  width: 18.5rem;
+  flex-shrink: 0;
+  padding: 1rem 1.15rem;
+}
+
+.tool-logo-box {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.85rem;
+  background-color: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tools-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .tools-marquee-track {
+    animation: none !important;
+    width: auto;
+  }
+  .tools-marquee-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+  }
+  .tools-marquee-group[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+.filter-btn {
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: rgba(17, 34, 64, 0.8);
+  color: #cbd5e1;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.2s ease;
+}
+.filter-btn:hover,
+.filter-btn.active {
+  background: #1d4ed8;
+  color: #ffffff;
+  border-color: #3b82f6;
+}
+
+/* Loading experience card animations */
+.loading-bar-track {
+  position: relative;
+  overflow: hidden;
+}
+.loading-bar-fill {
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, #2563eb, #38bdf8, transparent);
+  animation: loadingSlide 1.8s ease-in-out infinite;
+}
+@keyframes loadingSlide {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(260%); }
+}
+
+.loading-dots span {
+  display: inline-block;
+  animation: loadingBounce 1.4s ease-in-out infinite;
+}
+.loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes loadingBounce {
+  0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-3px); }
+}
+
+/* FAQ accordion styles */
+.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+/* =========================================================
+   Interactive Celestial Day / Night Mode Toggle (Icon-Only)
+   ========================================================= */
+.theme-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 3.6rem;
+  height: 2rem;
+  padding: 0.2rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #0b1630 0%, #172554 100%);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45), 0 4px 14px -4px rgba(37, 99, 235, 0.35);
+  cursor: pointer;
+  overflow: hidden;
+  transition: background 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.45s ease,
+              box-shadow 0.45s ease,
+              transform 0.2s ease;
+}
+
+.theme-switch:hover {
+  transform: scale(1.04);
+  border-color: rgba(125, 211, 252, 0.65);
+}
+
+.theme-switch:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 3px;
+}
+
+html.light .theme-switch {
+  background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 55%, #0284c7 100%);
+  border-color: rgba(255, 255, 255, 0.75);
+  box-shadow: inset 0 2px 6px rgba(2, 132, 199, 0.35), 0 4px 14px -4px rgba(14, 165, 233, 0.45);
+}
+
+/* Tiny stars inside Night switch track */
+.theme-switch__stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.4s ease;
+  opacity: 1;
+}
+
+.theme-switch__stars i {
+  position: absolute;
+  border-radius: 9999px;
+  background: #e0f2fe;
+  box-shadow: 0 0 4px #7dd3fc;
+}
+
+.theme-switch__stars i:nth-child(1) { width: 2.5px; height: 2.5px; top: 7px; right: 10px; }
+.theme-switch__stars i:nth-child(2) { width: 2px; height: 2px; top: 15px; right: 17px; opacity: 0.75; }
+.theme-switch__stars i:nth-child(3) { width: 2px; height: 2px; bottom: 6px; right: 8px; opacity: 0.85; }
+
+html.light .theme-switch__stars {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+/* Tiny clouds inside Day switch track */
+.theme-switch__clouds {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.35s ease, transform 0.4s ease;
+}
+
+.theme-switch__clouds i {
+  position: absolute;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.theme-switch__clouds i:nth-child(1) { width: 13px; height: 5px; bottom: 6px; left: 7px; }
+.theme-switch__clouds i:nth-child(2) { width: 9px; height: 4px; top: 7px; left: 12px; opacity: 0.85; }
+
+html.light .theme-switch__clouds {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Sliding Celestial Thumb */
+.theme-switch__thumb {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45), 0 0 10px rgba(96, 165, 250, 0.4);
+  transform: translateX(0);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+              background 0.45s ease,
+              box-shadow 0.45s ease;
+}
+
+html.light .theme-switch__thumb {
+  transform: translateX(1.6rem);
+  background: linear-gradient(135deg, #fef08a 0%, #fbbf24 55%, #f59e0b 100%);
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.45), 0 0 12px rgba(253, 224, 71, 0.85);
+}
+
+.theme-switch__icon {
+  position: absolute;
+  width: 0.95rem;
+  height: 0.95rem;
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.theme-switch__icon--moon {
+  color: #bae6fd;
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.theme-switch__icon--sun {
+  color: #ffffff;
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+
+html.light .theme-switch__icon--moon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.5);
+}
+
+html.light .theme-switch__icon--sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+/* Smooth animated theme crossfade during Day <-> Night switch */
+html.theme-transitioning,
+html.theme-transitioning body,
+html.theme-transitioning header,
+html.theme-transitioning footer,
+html.theme-transitioning section,
+html.theme-transitioning .service-card,
+html.theme-transitioning .project-card,
+html.theme-transitioning .blog-card,
+html.theme-transitioning .tool-card,
+html.theme-transitioning .faq-item,
+html.theme-transitioning article,
+html.theme-transitioning h1,
+html.theme-transitioning h2,
+html.theme-transitioning h3,
+html.theme-transitioning p,
+html.theme-transitioning a,
+html.theme-transitioning span,
+html.theme-transitioning input,
+html.theme-transitioning select,
+html.theme-transitioning textarea {
+  transition: background-color 0.55s ease, color 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease !important;
+}
+
+/* =========================================================
+   Dual-World Sky Layers (Night Cosmos vs. Day Sky)
+   ========================================================= */
+.night-sky,
+.day-sky {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.night-sky {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.day-sky {
+  opacity: 0;
+  transform: scale(1.03);
+}
+
+html.light .night-sky {
+  opacity: 0;
+  transform: scale(0.98);
+}
+
+html.light .day-sky {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Realistic Night Moon */
+.night-moon {
+  position: absolute;
+  top: 5.2rem;
+  right: 7%;
+  width: 7.25rem;
+  height: 7.25rem;
+  pointer-events: none;
+  animation: moonFloat 10s ease-in-out infinite alternate;
+}
+
+.night-moon-halo {
+  position: absolute;
+  inset: -125%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(224, 242, 254, 0.22) 0%,
+    rgba(96, 165, 250, 0.14) 28%,
+    rgba(56, 189, 248, 0.05) 52%,
+    transparent 74%
+  );
+  animation: moonPulse 7s ease-in-out infinite alternate;
+}
+
+.night-moon-svg {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 26px rgba(186, 230, 253, 0.42)) drop-shadow(0 0 58px rgba(59, 130, 246, 0.25));
+}
+
+@keyframes moonFloat {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-5px, 9px, 0); }
+}
+
+@keyframes moonPulse {
+  0% { opacity: 0.72; transform: scale(0.96); }
+  100% { opacity: 1; transform: scale(1.06); }
+}
+
+/* Day Theme Refreshing Sky, Realistic Sunlight, Rays & Clouds */
+.day-sky-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #7dd3fc 0%,
+    #bae6fd 22%,
+    #e0f2fe 52%,
+    #f0f9ff 80%,
+    #fefce8 100%
+  );
+}
+
+.day-sun {
+  position: absolute;
+  top: 4.4rem;
+  right: 6.5%;
+  width: 8.5rem;
+  height: 8.5rem;
+  pointer-events: none;
+}
+
+.sun-bloom {
+  position: absolute;
+  inset: -260%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(254, 249, 195, 0.5) 16%,
+    rgba(253, 224, 71, 0.2) 34%,
+    rgba(251, 191, 36, 0.06) 54%,
+    transparent 74%
+  );
+  animation: sunPulse 8s ease-in-out infinite alternate;
+}
+
+.sun-rays {
+  position: absolute;
+  inset: -210%;
+  border-radius: 9999px;
+  background: repeating-conic-gradient(
+    from 12deg,
+    rgba(255, 251, 235, 0.24) 0deg 6deg,
+    transparent 6deg 22deg,
+    rgba(254, 240, 138, 0.16) 22deg 30deg,
+    transparent 30deg 54deg
+  );
+  filter: blur(8px);
+  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.85) 14%, transparent 68%);
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.85) 14%, transparent 68%);
+  animation: sunRaysSpin 72s linear infinite;
+}
+
+.sun-corona {
+  position: absolute;
+  inset: -45%;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 24%, rgba(254, 240, 138, 0.55) 48%, transparent 74%);
+  filter: blur(10px);
+}
+
+.day-sun-svg {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 36px rgba(254, 240, 138, 0.95)) drop-shadow(0 0 75px rgba(251, 191, 36, 0.55));
+}
+
+/* Subtle natural optical lens flare rings */
+.sun-flare {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.sun-flare-1 {
+  width: 2.2rem;
+  height: 2.2rem;
+  top: 122%;
+  right: 125%;
+  background: radial-gradient(circle, rgba(254, 249, 195, 0.32) 0%, rgba(186, 230, 253, 0.16) 65%, transparent 100%);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.sun-flare-2 {
+  width: 1.25rem;
+  height: 1.25rem;
+  top: 165%;
+  right: 175%;
+  background: radial-gradient(circle, rgba(253, 224, 71, 0.28) 0%, transparent 75%);
+  border: 1px solid rgba(254, 240, 138, 0.35);
+}
+
+.day-sunbeam {
+  position: absolute;
+  top: -15%;
+  right: -10%;
+  width: 75vw;
+  height: 75vh;
+  background: radial-gradient(ellipse at top right, rgba(255, 251, 235, 0.45) 0%, rgba(254, 240, 138, 0.14) 38%, transparent 72%);
+  pointer-events: none;
+}
+
+@keyframes sunRaysSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sunPulse {
+  0% { opacity: 0.82; transform: scale(0.96); }
+  100% { opacity: 1; transform: scale(1.06); }
+}
+
+/* Floating Animated Day & Night Clouds */
+.day-clouds,
+.night-clouds {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cloud {
+  position: absolute;
+  left: -320px;
+  color: rgba(255, 255, 255, 0.88);
+  filter: drop-shadow(0 12px 24px rgba(14, 116, 144, 0.1));
+  will-change: transform;
+  animation: cloudDrift linear infinite;
+}
+
+/* Moonlit cosmic clouds in Night Mode */
+.night-cloud {
+  color: rgba(148, 163, 184, 0.24);
+  filter: drop-shadow(0 0 24px rgba(96, 165, 250, 0.3));
+}
+
+.night-cloud.cloud-1 { opacity: 0.72; animation-duration: 68s; animation-delay: -18s; }
+.night-cloud.cloud-2 { opacity: 0.58; animation-duration: 84s; animation-delay: -46s; }
+.night-cloud.cloud-3 { opacity: 0.48; animation-duration: 102s; animation-delay: -70s; }
+.night-cloud.cloud-4 { opacity: 0.4; animation-duration: 76s; animation-delay: -30s; }
+
+.cloud-1 {
+  top: 9%;
+  width: 260px;
+  opacity: 0.86;
+  animation-duration: 58s;
+  animation-delay: -12s;
+}
+
+.cloud-2 {
+  top: 24%;
+  width: 195px;
+  opacity: 0.68;
+  animation-duration: 74s;
+  animation-delay: -38s;
+}
+
+.cloud-3 {
+  top: 44%;
+  width: 290px;
+  opacity: 0.55;
+  animation-duration: 90s;
+  animation-delay: -62s;
+}
+
+.cloud-4 {
+  top: 66%;
+  width: 175px;
+  opacity: 0.46;
+  animation-duration: 66s;
+  animation-delay: -24s;
+}
+
+@keyframes cloudDrift {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(calc(50vw + 220px), -8px, 0); }
+  100% { transform: translate3d(calc(100vw + 440px), 0, 0); }
+}
+
+@media (max-width: 768px) {
+  .night-moon { width: 5.25rem; height: 5.25rem; top: 4.8rem; right: 5%; }
+  .day-sun { width: 6.25rem; height: 6.25rem; top: 4.4rem; right: 4%; }
+  .cloud-1 { width: 170px; }
+  .cloud-2 { width: 135px; }
+  .cloud-3 { width: 190px; }
+  .cloud-4 { width: 120px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .night-moon,
+  .night-moon-halo,
+  .sun-rays,
+  .sun-bloom,
+  .cloud {
+    animation: none !important;
+  }
+  .cloud-1 { left: 8%; }
+  .cloud-2 { left: 56%; }
+  .cloud-3 { left: 26%; }
+  .cloud-4 { left: 72%; }
+}
+
+/* =========================================================
+   Day Theme Overrides (html.light) — Sunlit Sky Palette
+   ========================================================= */
+html.light body,
+html.light body.bg-navy-950 {
+  background-color: transparent !important;
+  color: #0c1a33 !important;
+}
+
+html.light header {
+  background-color: rgba(240, 249, 255, 0.8) !important;
+  border-color: rgba(2, 132, 199, 0.14) !important;
+  box-shadow: 0 4px 20px -10px rgba(2, 132, 199, 0.18);
+}
+
+html.light #mobileMenu {
+  background-color: rgba(248, 252, 255, 0.96) !important;
+  border-color: rgba(2, 132, 199, 0.12) !important;
+}
+
+html.light footer {
+  background-color: rgba(255, 255, 255, 0.86) !important;
+  backdrop-filter: blur(12px);
+  border-color: rgba(2, 132, 199, 0.14) !important;
+}
+
+/* Section & frosted sunlit card surfaces */
+html.light .bg-navy-950 {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+}
+
+html.light .bg-navy-950\/70 {
+  background-color: rgba(224, 242, 254, 0.55) !important;
+}
+
+html.light .bg-navy-900\/40 {
+  background-color: rgba(255, 255, 255, 0.46) !important;
+  backdrop-filter: blur(6px);
+}
+
+html.light .bg-navy-900\/60 {
+  background-color: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: blur(10px);
+}
+
+html.light .bg-navy-900\/80,
+html.light .bg-navy-900\/90,
+html.light .bg-navy-900,
+html.light .service-card,
+html.light .project-card,
+html.light .blog-card,
+html.light .tool-card {
+  background-color: rgba(255, 255, 255, 0.86) !important;
+  backdrop-filter: blur(10px);
+  border-color: rgba(14, 116, 144, 0.14) !important;
+  box-shadow: 0 12px 30px -16px rgba(14, 116, 144, 0.18);
+}
+
+html.light .service-card:hover,
+html.light .project-card:hover,
+html.light .blog-card:hover,
+html.light .tool-card:hover {
+  border-color: rgba(2, 132, 199, 0.48) !important;
+  box-shadow: 0 16px 36px -14px rgba(2, 132, 199, 0.25);
+}
+
+html.light .bg-navy-800 {
+  background-color: rgba(224, 242, 254, 0.9) !important;
+  color: #0c1a33 !important;
+}
+
+html.light .hover\:bg-navy-700:hover {
+  background-color: #bae6fd !important;
+}
+
+/* Day Mode primary CTA buttons: crisp ocean-sky gradient */
+html.light .bg-royal-600 {
+  background-color: #0284c7 !important;
+}
+
+html.light .hover\:bg-royal-500:hover {
+  background-color: #0369a1 !important;
+}
+
+/* Text colors */
+html.light .text-white {
+  color: #0c1a33 !important;
+}
+
+html.light .hover\:text-white:hover {
+  color: #0284c7 !important;
+}
+
+html.light .text-slate-100 {
+  color: #0c1a33 !important;
+}
+
+html.light .text-slate-200 {
+  color: #1e293b !important;
+}
+
+html.light .text-slate-300 {
+  color: #334155 !important;
+}
+
+html.light .text-slate-400 {
+  color: #475569 !important;
+}
+
+html.light .text-slate-500 {
+  color: #64748b !important;
+}
+
+/* Keep white text on primary colored buttons, active filters, and toast */
+html.light .bg-royal-600,
+html.light .bg-royal-600.text-white,
+html.light .bg-emerald-600,
+html.light #toast {
+  color: #ffffff !important;
+}
+
+/* Distinct Day Mode typography accents (ocean sky + warm sunlight tones) */
+html.light .text-royal-400,
+html.light .text-royal-300 {
+  color: #0369a1 !important;
+}
+
+html.light .text-sky-400,
+html.light .text-sky-300 {
+  color: #0284c7 !important;
+}
+
+html.light .text-emerald-400,
+html.light .text-emerald-300 {
+  color: #047857 !important;
+}
+
+html.light .text-amber-400,
+html.light .text-amber-300 {
+  color: #b45309 !important;
+}
+
+html.light .text-purple-400,
+html.light .text-purple-300 {
+  color: #7e22ce !important;
+}
+
+html.light .text-pink-400,
+html.light .text-pink-300 {
+  color: #be185d !important;
+}
+
+html.light .hero-name-gradient {
+  background-image: linear-gradient(to right, #0369a1, #0284c7, #d97706) !important;
+}
+
+/* Borders, chips & subtle tracks */
+html.light .border-white\/5,
+html.light .border-white\/10 {
+  border-color: rgba(14, 116, 144, 0.12) !important;
+}
+
+html.light .border-white\/15 {
+  border-color: rgba(14, 116, 144, 0.18) !important;
+}
+
+html.light .bg-white\/5 {
+  background-color: rgba(2, 132, 199, 0.07) !important;
+}
+
+html.light .bg-white\/10 {
+  background-color: rgba(2, 132, 199, 0.12) !important;
+}
+
+html.light .hover\:bg-white\/10:hover {
+  background-color: rgba(2, 132, 199, 0.12) !important;
+}
+
+html.light .timeline-line {
+  background-color: rgba(2, 132, 199, 0.2) !important;
+}
+
+/* Filter buttons */
+html.light .filter-btn {
+  background: rgba(255, 255, 255, 0.88);
+  color: #334155;
+  border-color: rgba(14, 116, 144, 0.18);
+}
+
+html.light .filter-btn:hover,
+html.light .filter-btn.active {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #0284c7;
+}
+
+/* Form controls */
+html.light input,
+html.light select,
+html.light textarea {
+  background-color: rgba(248, 252, 255, 0.95) !important;
+  color: #0c1a33 !important;
+  border-color: rgba(14, 116, 144, 0.2) !important;
+}
+
+html.light input::placeholder,
+html.light textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Project modal */
+html.light #projectModal {
+  background-color: rgba(12, 26, 51, 0.45) !important;
+}
+
+html.light #projectModal > div {
+  background-color: #ffffff !important;
+  border-color: rgba(14, 116, 144, 0.15) !important;
+}
+
+/* Social icon buttons */
+.social-icon-btn:hover,
+html.light .social-icon-btn:hover {
+  background-color: #0284c7 !important;
+  border-color: #0ea5e9 !important;
+  color: #ffffff !important;
+}
+
+/* =========================================================
+   Himalayan Night Sky Canvas, Aurora & Parallax Ridges
+   ========================================================= */
+.sky-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sky-aurora {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(110% 55% at 50% 0%, rgba(37, 99, 235, 0.22) 0%, rgba(14, 165, 233, 0.08) 38%, transparent 72%),
+    radial-gradient(85% 45% at 80% 72%, rgba(56, 189, 248, 0.14) 0%, rgba(30, 64, 175, 0.07) 42%, transparent 70%);
+  pointer-events: none;
+}
+
+html.light .sky-aurora {
+  background:
+    radial-gradient(110% 55% at 50% 0%, rgba(37, 99, 235, 0.12) 0%, rgba(56, 189, 248, 0.06) 40%, transparent 74%),
+    radial-gradient(80% 45% at 82% 78%, rgba(14, 165, 233, 0.08) 0%, transparent 70%);
+}
+
+/* Layered Hero Mountain Ridges */
+.hero-ridge {
+  position: absolute;
+  left: -3%;
+  width: 106%;
+  bottom: -2px;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero-ridge svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.hero-ridge--back {
+  height: clamp(130px, 24vh, 250px);
+  z-index: 1;
+}
+
+.hero-ridge--front {
+  height: clamp(95px, 16vh, 175px);
+  z-index: 3;
+}
+
+.ridge-rim {
+  fill: none;
+  stroke-width: 1.35px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.ridge-rim--back {
+  stroke: rgba(96, 165, 250, 0.55);
+}
+
+.ridge-rim--front {
+  stroke: rgba(56, 189, 248, 0.35);
+}
+
+.hero-mist {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(120px, 22vh, 220px);
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(6, 16, 31, 0) 0%,
+    rgba(37, 99, 235, 0.16) 48%,
+    rgba(6, 16, 31, 0.85) 100%
+  );
+}
+
+/* Day Theme sunlit mountain ridges & warm sky mist */
+html.light .ridge-back-stop-1 {
+  stop-color: #38bdf8;
+  stop-opacity: 0.42;
+}
+
+html.light .ridge-back-stop-2 {
+  stop-color: #bae6fd;
+  stop-opacity: 0.65;
+}
+
+html.light .ridge-back-stop-3 {
+  stop-color: #e0f2fe;
+  stop-opacity: 0.9;
+}
+
+html.light .ridge-front-stop-1 {
+  stop-color: #7dd3fc;
+  stop-opacity: 0.52;
+}
+
+html.light .ridge-front-stop-2 {
+  stop-color: #f0f9ff;
+  stop-opacity: 0.95;
+}
+
+html.light .ridge-rim--back {
+  stroke: rgba(254, 240, 138, 0.85);
+}
+
+html.light .ridge-rim--front {
+  stroke: rgba(255, 255, 255, 0.85);
+}
+
+html.light .hero-mist {
+  background: linear-gradient(
+    to bottom,
+    rgba(240, 249, 255, 0) 0%,
+    rgba(254, 249, 195, 0.3) 48%,
+    rgba(240, 249, 255, 0.9) 100%
+  );
+}
+
+/* Subtle cursor-tracking spotlight glow on cards */
+.service-card,
+.project-card,
+.blog-card,
+#skills article {
+  --mx: 50%;
+  --my: 0%;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::after,
+.project-card::after,
+.blog-card::after,
+#skills article::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(360px circle at var(--mx) var(--my), rgba(96, 165, 250, 0.14), transparent 62%);
+  transition: opacity 0.35s ease;
+}
+
+.service-card:hover::after,
+.project-card:hover::after,
+.blog-card:hover::after,
+#skills article:hover::after {
+  opacity: 1;
+}
+
+html.light .service-card::after,
+html.light .project-card::after,
+html.light .blog-card::after,
+html.light #skills article::after {
+  background: radial-gradient(340px circle at var(--mx) var(--my), rgba(37, 99, 235, 0.08), transparent 62%);
+}

@@ -7,6 +7,7 @@
   <meta name="description" content="I’m Sagar Tamang, an SEO specialist in Nepal. See my work in technical SEO, keyword research, local SEO and link building for businesses in Nepal and abroad." />
   <meta name="keywords" content="SEO Specialist in Nepal, SEO Expert in Nepal, Technical SEO Specialist, Local SEO Specialist, SEO Consultant in Nepal, Sagar Tamang SEO" />
   <meta name="author" content="Sagar Tamang" />
+  <meta name="robots" content="index, follow" />
   <meta name="google-site-verification" content="vQCmIGCcdAHkoMHJ5k-D2Gn9gNg7YenFXbJRoSbcLoM" />
   <link rel="canonical" href="https://sagartamang1.com.np/" />
   <meta property="og:type" content="website" />
@@ -15,11 +16,16 @@
   <meta property="og:description" content="I’m Sagar Tamang, an SEO specialist in Nepal. See my work in technical SEO, keyword research, local SEO and link building for businesses in Nepal and abroad." />
   <meta property="og:image" content="https://sagartamang1.com.np/assets/sagarlogo.webp" />
   <link rel="icon" type="image/webp" href="assets/favicon.webp" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/favicon.png" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Sagar Tamang | SEO Specialist in Nepal" />
   <meta name="twitter:description" content="Technical SEO, On-Page &amp; Off-Page SEO, Local SEO, and Link Building for businesses in Nepal and abroad." />
   <meta name="twitter:image" content="https://sagartamang1.com.np/assets/sagarlogo.webp" />
-  <link rel="stylesheet" href="css/utilities.css">
+  <link rel="preload" href="assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/sagarlogo.webp" as="image" type="image/webp" fetchpriority="high" />
+  <link rel="stylesheet" href="css/utilities.css" />
   <link rel="stylesheet" href="css/style.css" />
   <script type="application/ld+json">
   {
@@ -1496,7 +1502,7 @@
       <div class="grid md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
         <div class="md:col-span-5">
           <a href="#home" class="inline-flex items-center gap-3">
-            <img src="assets/sagarlogo.webp" width="40" height="40" alt="Sagar Tamang – SEO Specialist in Nepal" class="w-10 h-10 rounded-full object-cover border border-royal-400/40" />
+            <img src="assets/sagarlogo.webp" width="40" height="40" loading="lazy" decoding="async" alt="Sagar Tamang – SEO Specialist in Nepal" class="w-10 h-10 rounded-full object-cover border border-royal-400/40" />
             <div>
               <div class="font-display font-bold text-lg text-white leading-tight">Sagar Tamang</div>
               <div class="text-xs text-royal-400 font-medium">SEO Specialist in Nepal</div>
@@ -1576,6 +1582,6 @@
   </div>
 
   <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-xl bg-emerald-600 text-white text-sm font-semibold shadow-2xl translate-y-20 opacity-0 transition-all duration-300"></div>
-  <script src="js/main.js"></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>

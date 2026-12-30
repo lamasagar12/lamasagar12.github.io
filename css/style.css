@@ -116,7 +116,7 @@ html.light .hero-tool-ring img[alt="ChatGPT"] { color-scheme:light; }
   box-shadow: 0 12px 30px -10px rgba(37, 99, 235, 0.35);
 }
 
-/* Scrollable SEO tools */
+/* Infinite SEO Tools Slider Loop (Marquee) */
 .tools-marquee {
   position: relative;
   overflow: hidden;
@@ -129,7 +129,7 @@ html.light .hero-tool-ring img[alt="ChatGPT"] { color-scheme:light; }
 .tools-marquee-track {
   display: flex;
   width: max-content;
-
+  will-change: transform;
 }
 
 .tools-marquee-group {
@@ -137,6 +137,29 @@ html.light .hero-tool-ring img[alt="ChatGPT"] { color-scheme:light; }
   align-items: stretch;
   gap: 1.25rem;
   padding-right: 1.25rem;
+}
+
+.marquee-left {
+  animation: toolsMarqueeLeft 32s linear infinite;
+}
+
+.marquee-right {
+  animation: toolsMarqueeRight 34s linear infinite;
+}
+
+.tools-marquee:hover .tools-marquee-track,
+.tools-marquee:focus-within .tools-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes toolsMarqueeLeft {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes toolsMarqueeRight {
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
 }
 
 .tool-slide-card {
@@ -1121,13 +1144,108 @@ header a[aria-current][href="#contact"] { text-decoration-color:currentColor; }
 #about .text-2xl { font-variant-numeric:tabular-nums; }
 .project-frame { border-radius:.85rem; overflow:hidden; margin-bottom:1.2rem; }
 .project-image { width:100%; height:auto; }
-/* Keep both tool rows reachable by touch, keyboard and pointer. */
-.tools-marquee {
-  overflow-x:auto; scrollbar-width:thin; scrollbar-color:#60a5fa88 transparent;
-  scroll-snap-type:x proximity; mask-image:none; -webkit-mask-image:none;
+.tools-marquee .tool-slide-card { max-width:calc(100vw - 2rem); }
+
+/* HyperUI Progress Stepper for How I Approach SEO */
+.approach-progress-fill {
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.tools-marquee .tool-slide-card { scroll-snap-align:start; max-width:calc(100vw - 2rem); }
-.tools-marquee-group { padding-right:0; }
+.approach-rail {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .approach-rail {
+    display: block;
+    position: absolute;
+    left: 2.5rem;
+    right: 2.5rem;
+    top: 2.5rem;
+    height: 2px;
+    background: rgba(148, 163, 184, 0.22);
+    border-radius: 9999px;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .approach-rail-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #2563eb, #38bdf8);
+    transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+.approach-steps {
+  position: relative;
+  z-index: 1;
+}
+.approach-step-btn {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+.approach-step-btn:hover {
+  border-color: rgba(96, 165, 250, 0.5);
+  transform: translateY(-3px);
+}
+.approach-step-badge {
+  background: rgba(30, 41, 59, 0.95);
+  border: 1.5px solid rgba(148, 163, 184, 0.32);
+  color: #cbd5e1;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+.approach-step-check {
+  display: none;
+}
+.approach-step.is-active .approach-step-btn {
+  border-color: rgba(56, 189, 248, 0.65);
+  box-shadow: 0 12px 30px -12px rgba(37, 99, 235, 0.45);
+}
+.approach-step.is-active .approach-step-badge {
+  background: linear-gradient(135deg, #2563eb, #0284c7);
+  border-color: #7dd3fc;
+  color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
+}
+.approach-step.is-complete .approach-step-btn {
+  border-color: rgba(37, 99, 235, 0.45);
+}
+.approach-step.is-complete .approach-step-badge {
+  background: #2563eb;
+  border-color: #60a5fa;
+  color: #ffffff;
+}
+.approach-step.is-complete .approach-step-num {
+  display: none;
+}
+.approach-step.is-complete .approach-step-check {
+  display: block;
+}
+.approach-nav-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+html.light .approach-rail {
+  background: rgba(148, 163, 184, 0.35);
+}
+html.light .approach-step-badge {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+html.light .approach-step.is-active .approach-step-btn {
+  border-color: #0284c7;
+  box-shadow: 0 12px 26px -12px rgba(2, 132, 199, 0.35);
+}
+html.light .approach-step.is-active .approach-step-badge,
+html.light .approach-step.is-complete .approach-step-badge {
+  color: #ffffff;
+}
+html.light .approach-step.is-complete .approach-step-btn {
+  border-color: rgba(2, 132, 199, 0.4);
+}
+html.light #approachStatus {
+  color: #0f172a;
+}
 @media (prefers-reduced-motion:no-preference) {
   #home .reveal:has(> h1) > * {
     animation:portfolio-rise .54s cubic-bezier(.22,1,.36,1) backwards;

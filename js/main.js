@@ -107,7 +107,7 @@ if ('IntersectionObserver' in window) {
     }
   }, {rootMargin:'0px 0px -4% 0px'});
   document.querySelectorAll('.reveal:not(#home *), #about .text-2xl').forEach(el => {
-    if (el.matches('#skills .grid, #tools .space-y-5, #approach .grid, #why-me .grid')) {
+    if (el.matches('#skills .grid, #tools .space-y-5, #approach .approach-steps, #why-me .grid')) {
       for (const item of el.children) observer.observe(item);
     } else observer.observe(el);
   });
@@ -159,6 +159,73 @@ reduced.addEventListener('change', () => {
   });
 });
 
+
+// Seamless infinite slider loop for SEO Tools marquee (clones once with aria-hidden and non-heading tags for clean SEO)
+document.querySelectorAll('.tools-marquee-track').forEach((track) => {
+  const group = track.querySelector('.tools-marquee-group');
+  if (!group) return;
+  const clone = group.cloneNode(true);
+  clone.setAttribute('aria-hidden', 'true');
+  clone.querySelectorAll('h3').forEach((heading) => {
+    const label = document.createElement('div');
+    label.className = heading.className;
+    label.textContent = heading.textContent;
+    heading.replaceWith(label);
+  });
+  track.appendChild(clone);
+});
+
+// HyperUI-based interactive progress stepper for How I Approach SEO
+(function initApproachStepper() {
+  const stepper = document.querySelector('.approach-stepper');
+  if (!stepper) return;
+  const items = [...stepper.querySelectorAll('.approach-step')];
+  const statusEl = document.getElementById('approachStatus');
+  const percentEl = document.getElementById('approachPercent');
+  const barEl = document.getElementById('approachProgressBar');
+  const fillEl = document.getElementById('approachProgressFill');
+  const railFillEl = document.getElementById('approachRailFill');
+  const prevBtn = document.getElementById('approachPrev');
+  const nextBtn = document.getElementById('approachNext');
+  const total = items.length;
+  let current = 1;
+
+  function setStep(step) {
+    current = Math.max(1, Math.min(total, step));
+    const pct = Math.round((current / total) * 100);
+    const railPct = total > 1 ? Math.round(((current - 1) / (total - 1)) * 100) : 100;
+    const activeItem = items[current - 1];
+    const title = activeItem?.dataset.title || '';
+
+    items.forEach((item, idx) => {
+      const n = idx + 1;
+      const btn = item.querySelector('.approach-step-btn');
+      item.classList.toggle('is-complete', n < current);
+      item.classList.toggle('is-active', n === current);
+      if (btn) {
+        if (n === current) btn.setAttribute('aria-current', 'step');
+        else btn.removeAttribute('aria-current');
+      }
+    });
+
+    stepper.dataset.activeStep = String(current);
+    if (statusEl) statusEl.textContent = `Step ${current}/${total} — ${title}`;
+    if (percentEl) percentEl.textContent = `${pct}%`;
+    if (barEl) barEl.setAttribute('aria-valuenow', String(current));
+    if (fillEl) fillEl.style.width = `${pct}%`;
+    if (railFillEl) railFillEl.style.width = `${railPct}%`;
+    if (prevBtn) prevBtn.disabled = current === 1;
+    if (nextBtn) nextBtn.disabled = current === total;
+  }
+
+  items.forEach((item, idx) => {
+    const btn = item.querySelector('.approach-step-btn');
+    if (btn) btn.addEventListener('click', () => setStep(idx + 1));
+  });
+  if (prevBtn) prevBtn.addEventListener('click', () => setStep(current - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => setStep(current + 1));
+  setStep(1);
+})();
 
 // Project filter tabs
 

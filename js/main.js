@@ -1,7 +1,6 @@
 // Day / Night Mode Toggle with smooth animated transition & localStorage persistence
 const themeToggle = document.getElementById('themeToggle');
 const navbarLogo = document.getElementById('navbarLogo');
-let themeTransitionTimer;
 
 function syncThemeUI() {
   const isDay = document.documentElement.classList.contains('light');
@@ -19,82 +18,150 @@ syncThemeUI();
 
 if (themeToggle) {
   themeToggle.addEventListener('click', () => {
-    document.documentElement.classList.add('theme-transitioning');
     const isDay = document.documentElement.classList.toggle('light');
     try {
       localStorage.setItem('theme', isDay ? 'light' : 'dark');
     } catch (e) {}
     syncThemeUI();
-    clearTimeout(themeTransitionTimer);
-    themeTransitionTimer = setTimeout(() => {
-      document.documentElement.classList.remove('theme-transitioning');
-    }, 650);
   });
 }
 
-// Mobile navigation toggle
+// Let the browser handle anchors, history and scrolling.
 const menuBtn = document.getElementById('menuBtn');
 const mobileMenu = document.getElementById('mobileMenu');
-if (menuBtn && mobileMenu) {
-  menuBtn.addEventListener('click', () => {
-    const isHidden = mobileMenu.classList.toggle('hidden');
-    menuBtn.setAttribute('aria-expanded', String(!isHidden));
-  });
-
-  mobileMenu.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      mobileMenu.classList.add('hidden');
-      menuBtn.setAttribute('aria-expanded', 'false');
-    });
-  });
+function setMenu(open) {
+  mobileMenu.classList.toggle('hidden', !open);
+  menuBtn.setAttribute('aria-expanded', String(open));
 }
+menuBtn.addEventListener('click', () => setMenu(mobileMenu.classList.contains('hidden')));
+document.addEventListener('click', event => {
+  if (!mobileMenu.classList.contains('hidden') && !menuBtn.contains(event.target) &&
+      (!mobileMenu.contains(event.target) || event.target.closest('a'))) setMenu(false);
+});
+document.addEventListener('focusin', event => {
+  if (!mobileMenu.classList.contains('hidden') && !event.target.closest('header')) setMenu(false);
+});
+matchMedia('(min-width:1024px)').addEventListener('change', () => setMenu(false));
 
 // Year in footer
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-// Scroll reveal & skill bar animation
-const revealObserver = window.IntersectionObserver && new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      entry.target.querySelectorAll('.skill-bar').forEach((bar) => {
-        bar.style.width = bar.dataset.width || '0%';
-      });
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const easing = 'cubic-bezier(.22,1,.36,1)';
+const motion = (element, frames, duration, delay = 0) => {
+  if (!reduced.matches && element.animate) {
+    element.animate(frames, { duration, delay, easing, fill: 'backwards' });
+  }
+};
+
+// Read the existing copy, keeping the final figure available to screen readers.
+function countUp(label) {
+  const final = label.textContent;
+  const target = parseInt(final, 10);
+  if (!Number.isFinite(target) || reduced.matches) return;
+  const number = document.createElement('span');
+  const accessible = document.createElement('span');
+  accessible.className = 'sr-only';
+  accessible.textContent = final;
+  number.setAttribute('aria-hidden', 'true');
+  number.textContent = final;
+  label.replaceChildren(accessible, number);
+  const start = performance.now();
+  function tick(now) {
+    const fraction = Math.max(0, Math.min(1, (now - start) / 1100));
+    if (fraction === 1 || reduced.matches) {
+      label.textContent = final;
+      return;
     }
+    const value = Math.floor(target * (1 - (1 - fraction) ** 2));
+    const next = final.replace(/^\d+/, value);
+    if (number.textContent !== next) number.firstChild.data = next;
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+function enter(el, delay) {
+  if (reduced.matches || el.contains(document.activeElement)) return;
+  const distance = innerWidth < 768 ? 7 : 14;
+  motion(el, [{opacity: 0, translate: '0 ' + distance + 'px'}, {opacity: 1, translate: '0 0'}], 560, delay);
+  el.querySelectorAll('.skill-bar').forEach(bar =>
+    motion(bar, [{transform:'scaleX(0)'}, {transform:'scaleX(1)'}], 900, delay));
+}
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    const rows = new Map();
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const el = entry.target;
+      observer.unobserve(el);
+      if (el.matches('#about .text-2xl')) {
+        countUp(el);
+        continue;
+      }
+      const row = Math.round(entry.boundingClientRect.top);
+      const index = rows.get(row) || 0;
+      rows.set(row, index + 1);
+      enter(el, Math.min(index, 3) * 65);
+    }
+  }, {rootMargin:'0px 0px -4% 0px'});
+  document.querySelectorAll('.reveal:not(#home *), #about .text-2xl').forEach(el => {
+    if (el.matches('#skills .grid, #tools .space-y-5, #approach .grid, #why-me .grid')) {
+      for (const item of el.children) observer.observe(item);
+    } else observer.observe(el);
   });
-}, { threshold: 0.12 });
+}
 
-document.querySelectorAll('.reveal').forEach((el) => revealObserver ? revealObserver.observe(el) : el.classList.add("visible"));
-
-// Scroll-drawn timeline progress line
-const timelineWrapper = document.querySelector('.timeline-wrapper');
-const timelineProgress = document.getElementById('timelineProgress');
-window.addEventListener('scroll', () => {
-  if (!timelineWrapper || !timelineProgress) return;
-  const rect = timelineWrapper.getBoundingClientRect();
-  const viewH = window.innerHeight;
-  const progress = Math.min(1, Math.max(0, (viewH * 0.75 - rect.top) / rect.height));
-  timelineProgress.style.height = `${progress * 100}%`;
+// Batch geometry reads before updating the sticky header and timeline.
+const navLinks = [...document.querySelectorAll('header a[href^="#"]')];
+const destinations = [...document.querySelectorAll('main section[id]')].filter(section =>
+  navLinks.some(link => link.hash === '#' + section.id));
+const progress = document.getElementById('readingProgress');
+const timeline = document.querySelector('.timeline-wrapper');
+const line = document.getElementById('timelineProgress');
+const backTop = document.getElementById('backTop');
+let activeId, pending = false;
+function updatePage() {
+  pending = false;
+  const end = document.documentElement.scrollHeight - innerHeight;
+  const fraction = Math.max(0, Math.min(1, scrollY / Math.max(1, end)));
+  const bounds = timeline.getBoundingClientRect();
+  const amount = Math.max(0, Math.min(1, (innerHeight * .75 - bounds.top) / bounds.height));
+  const current = destinations.filter(section => section.getBoundingClientRect().top <= 70 + innerHeight * .22).pop();
+  const id = fraction >= .999 ? 'contact' : current?.id;
+  if (activeId !== id) {
+    activeId = id;
+    navLinks.forEach(link => {
+      if (link.hash === '#' + id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  progress.style.transform = 'scaleX(' + fraction + ')';
+  line.style.transform = 'scaleY(' + amount + ')';
+  const hide = scrollY < innerHeight * .85;
+  if (backTop.hidden !== hide) backTop.hidden = hide;
+}
+function queuePageUpdate() {
+  if (!pending) {
+    pending = true;
+    requestAnimationFrame(updatePage);
+  }
+}
+window.addEventListener('scroll', queuePageUpdate, {passive:true});
+window.addEventListener('resize', queuePageUpdate);
+window.addEventListener('pageshow', queuePageUpdate);
+if ('ResizeObserver' in window) new ResizeObserver(queuePageUpdate).observe(document.body);
+updatePage();
+reduced.addEventListener('change', () => {
+  if (reduced.matches) document.getAnimations?.().forEach(a => {
+    if (a.constructor.name === 'Animation') a.cancel();
+  });
 });
 
-// Seamless infinite slider loop for SEO Tools marquee (clones once with aria-hidden and non-heading tags for clean SEO)
-document.querySelectorAll('.tools-marquee-track').forEach((track) => {
-  const group = track.querySelector('.tools-marquee-group');
-  if (!group) return;
-  const clone = group.cloneNode(true);
-  clone.setAttribute('aria-hidden', 'true');
-  clone.querySelectorAll('h3').forEach((heading) => {
-    const label = document.createElement('div');
-    label.className = heading.className;
-    label.textContent = heading.textContent;
-    heading.replaceWith(label);
-  });
-  track.appendChild(clone);
-});
 
 // Project filter tabs
-const filterMotion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+
 const filterAnimations = new Map();
 const filterBtns = document.querySelectorAll('.filter-btn');
 const projectCards = document.querySelectorAll('.project-card');
@@ -113,7 +180,7 @@ filterBtns.forEach((btn) => {
       const cats = (card.dataset.category || '').split(' ');
       if (filter === 'all' || cats.includes(filter)) {
         card.classList.remove('hidden');
-        if (filterMotion.matches && card.animate) {
+        if (!reduced.matches && card.animate) {
           const animation = card.animate([
             {opacity: 0, translate: '0 10px'},
             {opacity: 1, translate: '0 0'}
@@ -169,6 +236,7 @@ document.querySelectorAll('.view-project-btn').forEach((btn) => {
     projectModal.classList.add('flex');
     document.body.style.overflow = 'hidden';
     modalTrigger = btn;
+    projectModal.firstElementChild.scrollTop = 0;
     modalClose.focus();
   });
 });
@@ -205,15 +273,16 @@ document.addEventListener('keydown', (e) => {
 
 // Toast helper
 let toastTimer;
-function showToast(msg) {
+function showToast(msg, error = false) {
   const toast = document.getElementById('toast');
   if (!toast) return;
+  toast.classList.toggle('toast-error', error);
   toast.textContent = msg;
   toast.classList.remove('translate-y-20', 'opacity-0');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => {
     toast.classList.add('translate-y-20', 'opacity-0');
-  }, 2800);
+  }, msg.length > 55 ? 7500 : 3000);
 }
 
 // Click-to-copy contact helper
@@ -227,21 +296,33 @@ window.copyText = function (text, message) {
 
 // Prepare a draft locally. Only the visitor's mail app can send it.
 const contactForm = document.getElementById('contactForm');
-document.querySelectorAll('.blog-card a[href="#contact"]').forEach(link => {
-  link.addEventListener('click', () => {
-    const field = contactForm.elements.message;
-    const request = 'Please send me the guide: ' + link.closest('article').querySelector('h3').textContent.trim();
-    if (!field.value.includes(request)) field.value = [field.value.trim(), request].filter(Boolean).join('\n');
-  });
-});
+const submit = contactForm.querySelector('[type="submit"]');
+contactForm.addEventListener('invalid', event => {
+  if (event.target === contactForm.querySelector(':invalid')) {
+    showToast(event.target.labels[0].textContent + ' — ' + event.target.validationMessage, true);
+  }
+}, true);
 contactForm.addEventListener('submit', event => {
   event.preventDefault();
+  if (submit.disabled) return;
   const values = new FormData(contactForm);
   const subject = 'SEO enquiry: ' + (values.get('service') || 'General');
   const body = ['Name: ' + values.get('name'), 'Email: ' + values.get('email'),
     'Website: ' + (values.get('website') || '—'), '', values.get('message')].join('\r\n');
-  showToast('Send the draft in your mail app. If it doesn’t open, email info@sagartamang1.com.np.');
-  window.location.href = contactForm.action + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  submit.disabled = true;
+  submit.setAttribute('aria-busy', 'true');
+  try {
+    const draft = contactForm.action + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    window.location.href = draft;
+    showToast('Draft prepared. Send it in your mail app. If it doesn’t open, email info@sagartamang1.com.np.');
+  } catch {
+    showToast('Could not open your mail app. Please email info@sagartamang1.com.np.', true);
+  } finally {
+    setTimeout(() => {
+      submit.disabled = false;
+      submit.removeAttribute('aria-busy');
+    }, 700);
+  }
 });
 
 // =========================================================
@@ -253,16 +334,12 @@ contactForm.addEventListener('submit', event => {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stillSky = () => reduced.matches || innerWidth < 768;
   let width = 0;
   let height = 0;
   let dpr = 1;
   let stars = [];
   let shootingStars = [];
-  let mouseX = 0;
-  let mouseY = 0;
-  let targetMouseX = 0;
-  let targetMouseY = 0;
   let rafId = null;
 
   function buildStars() {
@@ -283,7 +360,7 @@ contactForm.addEventListener('submit', event => {
   }
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, innerWidth < 768 ? 1 : 1.5);
     width = window.innerWidth;
     height = window.innerHeight;
     canvas.width = Math.floor(width * dpr);
@@ -292,7 +369,7 @@ contactForm.addEventListener('submit', event => {
     canvas.style.height = `${height}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     buildStars();
-    if (prefersReducedMotion) render(0);
+
   }
 
   function spawnShootingStar() {
@@ -321,27 +398,19 @@ contactForm.addEventListener('submit', event => {
     }
 
     ctx.clearRect(0, 0, width, height);
-    mouseX += (targetMouseX - mouseX) * 0.04;
-    mouseY += (targetMouseY - mouseY) * 0.04;
-    const scrollOffset = window.scrollY * 0.06;
-
+    const still = stillSky();
     for (let i = 0; i < stars.length; i++) {
       const s = stars[i];
-      const twinkle = prefersReducedMotion ? 1 : 0.55 + 0.45 * Math.sin(time * s.speed * 0.06 + s.phase);
-      let sx = (s.x + mouseX * 18 * s.depth) % width;
-      let sy = (s.y - scrollOffset * s.depth + mouseY * 14 * s.depth) % height;
-      if (sx < 0) sx += width;
-      if (sy < 0) sy += height;
-
+      const twinkle = still ? 1 : 0.55 + 0.45 * Math.sin(time * s.speed * 0.06 + s.phase);
       ctx.beginPath();
-      ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
       ctx.globalAlpha = Math.min(1, s.alpha * twinkle);
       ctx.fillStyle = s.tint;
       ctx.fill();
       ctx.globalAlpha = 1;
     }
 
-    if (!prefersReducedMotion) {
+    if (!still) {
       if (Math.random() < 0.0055) spawnShootingStar();
       for (let i = shootingStars.length - 1; i >= 0; i--) {
         const st = shootingStars[i];
@@ -372,46 +441,34 @@ contactForm.addEventListener('submit', event => {
     }
   }
 
+  // Keep the same sky, with a single static frame on small screens.
+  let previous = 0;
   function loop(time) {
-    if (!document.hidden) {
+    if (time - previous >= 32) {
       render(time);
+      previous = time;
     }
     rafId = requestAnimationFrame(loop);
   }
-
-  window.addEventListener('mousemove', (e) => {
-    targetMouseX = (e.clientX / Math.max(1, width) - 0.5) * 2;
-    targetMouseY = (e.clientY / Math.max(1, height) - 0.5) * 2;
-  }, { passive: true });
-
-  window.addEventListener('resize', resize, { passive: true });
-  resize();
-  if (!prefersReducedMotion) {
-    rafId = requestAnimationFrame(loop);
+  function syncSky() {
+    cancelAnimationFrame(rafId);
+    if (document.hidden || document.documentElement.classList.contains('light')) return;
+    render(performance.now());
+    if (!stillSky()) rafId = requestAnimationFrame(loop);
   }
+  window.addEventListener('resize', () => { resize(); syncSky(); }, { passive: true });
+  document.addEventListener('visibilitychange', syncSky);
+  reduced.addEventListener('change', syncSky);
+  themeToggle.addEventListener('click', syncSky);
+  resize();
+  syncSky();
 })();
 
-// =========================================================
-// Hero Mountain Ridges Scroll Parallax
-// =========================================================
-(function initRidgeParallax() {
-  const ridgeBack = document.getElementById('ridgeBackWrap');
-  const ridgeFront = document.getElementById('ridgeFrontWrap');
-  if (!ridgeBack && !ridgeFront) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  window.addEventListener('scroll', () => {
-    const y = Math.min(window.scrollY, 700);
-    if (ridgeBack) ridgeBack.style.transform = `translate3d(0, ${(y * 0.14).toFixed(1)}px, 0)`;
-    if (ridgeFront) ridgeFront.style.transform = `translate3d(0, ${(y * 0.06).toFixed(1)}px, 0)`;
-  }, { passive: true });
-})();
-
-// =========================================================
 // Card Cursor Spotlight Glow
 // =========================================================
-document.querySelectorAll('.service-card, .project-card, .blog-card, #skills article').forEach((card) => {
+document.querySelectorAll('.service-card, .project-card, #skills article').forEach((card) => {
   card.addEventListener('pointermove', (e) => {
+    if (reduced.matches || e.pointerType !== 'mouse') return;
     const rect = card.getBoundingClientRect();
     card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
     card.style.setProperty('--my', `${e.clientY - rect.top}px`);

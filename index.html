@@ -26,8 +26,8 @@
   <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/sagarlogo.webp" as="image" type="image/webp" fetchpriority="high" />
   <link rel="stylesheet" href="css/utilities.css" />
-  <link rel="stylesheet" href="css/style.css" />
-  <noscript><style>.reveal{opacity:1!important;transform:none!important;}</style></noscript>
+  <link rel="stylesheet" href="css/style.css?v=motion1" />
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -188,11 +188,8 @@
     })();
   </script>
   <noscript><style>
-    .reveal {opacity:1;transform:none}
     #themeToggle,#menuBtn,.filter-btn,.view-project-btn {display:none}
-    .tools-marquee-track {animation:none}
-    .tools-marquee {overflow:auto}
-    @media(max-width:1023px){#mobileMenu{display:block;max-height:30vh;overflow:auto}header{position:static!important}}
+    @media(max-width:1023px){#mobileMenu{position:static;display:block;max-height:30vh;overflow:auto}header{position:static!important}}
   </style></noscript>
 </head>
 <body class="bg-navy-950 text-slate-100 font-sans antialiased overflow-x-hidden selection:bg-royal-500 selection:text-white">
@@ -411,7 +408,7 @@
         </button>
       </div>
     </nav>
-    <div id="mobileMenu" class="hidden lg:hidden bg-navy-900/95 border-t border-white/10 px-4 py-4 space-y-2">
+    <div id="mobileMenu" role="navigation" aria-label="Mobile" class="hidden lg:hidden bg-navy-900/95 border-t border-white/10 px-4 py-4 space-y-2">
       <a href="#about" class="block py-2 text-slate-200 hover:text-royal-400">About</a>
       <a href="#expertise" class="block py-2 text-slate-200 hover:text-royal-400">Expertise</a>
       <a href="#experience" class="block py-2 text-slate-200 hover:text-royal-400">Experience</a>
@@ -420,11 +417,12 @@
       <a href="#faq" class="block py-2 text-slate-200 hover:text-royal-400">FAQ</a>
       <a href="#contact" class="block py-2.5 px-4 text-center rounded-lg bg-royal-600 text-white font-semibold mt-2">Get in Touch</a>
     </div>
+    <div id="readingProgress" aria-hidden="true"></div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <!-- 01. Hero Section -->
-    <section id="home" class="relative pt-14 pb-28 lg:pt-24 lg:pb-40 overflow-hidden">
+    <section id="home" tabindex="-1" class="relative pt-14 pb-28 lg:pt-24 lg:pb-40 overflow-hidden">
       <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
         <div class="lg:col-span-7 reveal">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-royal-600/15 border border-royal-400/30 text-royal-400 text-xs font-semibold tracking-wide mb-5">
@@ -684,7 +682,7 @@
               </div>
 
               <div class="h-1.5 bg-navy-800 rounded-full overflow-hidden">
-                <div class="skill-bar h-full bg-gradient-to-r from-royal-600 to-sky-400 rounded-full" data-width="92%"></div>
+                <div class="skill-bar h-full bg-gradient-to-r from-royal-600 to-sky-400 rounded-full" data-width="92%" style="width:92%"></div>
               </div>
 
               <div class="flex flex-wrap gap-2 my-4">
@@ -714,7 +712,7 @@
               </div>
 
               <div class="h-1.5 bg-navy-800 rounded-full overflow-hidden">
-                <div class="skill-bar h-full bg-gradient-to-r from-royal-600 to-sky-400 rounded-full" data-width="88%"></div>
+                <div class="skill-bar h-full bg-gradient-to-r from-royal-600 to-sky-400 rounded-full" data-width="88%" style="width:88%"></div>
               </div>
 
               <div class="flex flex-wrap gap-2 my-4">
@@ -744,7 +742,7 @@
               </div>
 
               <div class="h-1.5 bg-navy-800 rounded-full overflow-hidden">
-                <div class="skill-bar h-full bg-gradient-to-r from-royal-600 to-sky-400 rounded-full" data-width="86%"></div>
+                <div class="skill-bar h-full bg-gradient-to-r from-royal-600 to-sky-400 rounded-full" data-width="86%" style="width:86%"></div>
               </div>
 
               <div class="flex flex-wrap gap-2 my-4">
@@ -774,7 +772,7 @@
               </div>
 
               <div class="h-1.5 bg-navy-800 rounded-full overflow-hidden">
-                <div class="skill-bar h-full bg-gradient-to-r from-royal-600 to-sky-400 rounded-full" data-width="90%"></div>
+                <div class="skill-bar h-full bg-gradient-to-r from-royal-600 to-sky-400 rounded-full" data-width="90%" style="width:90%"></div>
               </div>
 
               <div class="flex flex-wrap gap-2 my-4">
@@ -807,7 +805,7 @@
         <div class="relative timeline-wrapper">
           <!-- Vertical Track -->
           <div class="timeline-line hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-0.5 bg-white/10">
-            <div id="timelineProgress" class="w-full bg-gradient-to-b from-royal-500 to-sky-400 transition-all duration-300" style="height: 0%;"></div>
+            <div id="timelineProgress" class="w-full bg-gradient-to-b from-royal-500 to-sky-400 transition-all duration-300" style="height:100%"></div>
           </div>
           <div class="md:hidden absolute left-4 top-0 bottom-0 w-0.5 bg-royal-500/40"></div>
 
@@ -820,7 +818,7 @@
               </span>
               <div class="bg-navy-900/60 border border-dashed border-royal-400/40 rounded-2xl p-6 hover:border-sky-400/70 transition-all shadow-xl">
                 <div class="flex items-center md:justify-end gap-2.5">
-                  <svg class="w-5 h-5 text-sky-400 animate-spin shrink-0" class="opacity-25" class="opacity-90" data-icon="loader-circle" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg>
+                  <svg class="w-5 h-5 text-sky-400 animate-spin shrink-0" data-icon="loader-circle" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg>
                   <h3 class="font-display text-xl font-bold text-white">
                     My Next SEO Role<span class="loading-dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span>
                   </h3>
@@ -897,7 +895,7 @@
 
         <div class="space-y-5 reveal">
           <!-- Slider Row 1 (Left Loop) -->
-          <div class="tools-marquee" aria-label="SEO and Analytics Tools">
+          <div class="tools-marquee" tabindex="0" role="region" aria-label="SEO and Analytics Tools">
             <div class="tools-marquee-track marquee-left">
               <div class="tools-marquee-group">
                 <!-- 1. Google Search Console -->
@@ -992,7 +990,7 @@
           </div>
 
           <!-- Slider Row 2 (Right Loop) -->
-          <div class="tools-marquee" aria-label="Technical, Local and CMS Tools">
+          <div class="tools-marquee" tabindex="0" role="region" aria-label="Technical, Local and CMS Tools">
             <div class="tools-marquee-track marquee-right">
               <div class="tools-marquee-group">
                 <!-- 8. Google Tag Manager -->
@@ -1120,7 +1118,7 @@
             data-contributions="Technical website audit|Keyword research and mapping|Meta tag optimization|On-page SEO action plan|KPI development"
             data-service="Technical SEO">
             <div>
-              <img class="project-image" width="400" height="200" loading="lazy" decoding="async" alt="" src="assets/project-construction.svg">
+              <div class="project-frame"><img class="project-image" width="400" height="200" loading="lazy" decoding="async" alt="" src="assets/project-construction.svg"></div>
               <span class="text-xs font-semibold uppercase tracking-wider text-royal-400">Construction Industry</span>
               <h3 class="font-display text-lg font-bold text-white mt-1.5">Technical SEO Audit &amp; On-Page Plan</h3>
               <p class="mt-2 text-sm text-slate-300 leading-relaxed">
@@ -1146,7 +1144,7 @@
             data-contributions="Local and commercial keyword research|Google Business Profile setup|Schema markup implementation|Meta title and description optimization|Website improvement coordination"
             data-service="Local SEO">
             <div>
-              <img class="project-image" width="400" height="200" loading="lazy" decoding="async" alt="" src="assets/project-dubai.svg">
+              <div class="project-frame"><img class="project-image" width="400" height="200" loading="lazy" decoding="async" alt="" src="assets/project-dubai.svg"></div>
               <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Water Sports &amp; Tourism | Dubai, UAE</span>
               <h3 class="font-display text-lg font-bold text-white mt-1.5">Local SEO &amp; Schema Setup</h3>
               <p class="mt-2 text-sm text-slate-300 leading-relaxed">
@@ -1172,7 +1170,7 @@
             data-contributions="Competitor backlink analysis|Guest posting and outreach|Local citation building|Backlink quality monitoring|Backlink cleanup support"
             data-service="Off-Page SEO & Link Building">
             <div>
-              <img class="project-image" width="400" height="200" loading="lazy" decoding="async" alt="" src="assets/project-travel.svg">
+              <div class="project-frame"><img class="project-image" width="400" height="200" loading="lazy" decoding="async" alt="" src="assets/project-travel.svg"></div>
               <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Travel &amp; Tourism</span>
               <h3 class="font-display text-lg font-bold text-white mt-1.5">Link Building &amp; Backlink Cleanup</h3>
               <p class="mt-2 text-sm text-slate-300 leading-relaxed">
@@ -1198,7 +1196,7 @@
             data-contributions="Competitor website analysis|Website theme coordination|Keyword opportunity research|Website structure planning|SEO implementation support"
             data-service="Technical SEO">
             <div>
-              <img class="project-image" width="400" height="200" loading="lazy" decoding="async" alt="" src="assets/project-real-estate.svg">
+              <div class="project-frame"><img class="project-image" width="400" height="200" loading="lazy" decoding="async" alt="" src="assets/project-real-estate.svg"></div>
               <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Real Estate | Canada</span>
               <h3 class="font-display text-lg font-bold text-white mt-1.5">Website Launch &amp; Competitor SEO</h3>
               <p class="mt-2 text-sm text-slate-300 leading-relaxed">
@@ -1224,7 +1222,7 @@
             data-contributions="Local competitor research|Keyword opportunity identification|Website content analysis|Local search visibility assessment|SEO recommendations"
             data-service="Local SEO">
             <div>
-              <img class="project-image" width="400" height="200" loading="lazy" decoding="async" alt="" src="assets/project-restaurant.svg">
+              <div class="project-frame"><img class="project-image" width="400" height="200" loading="lazy" decoding="async" alt="" src="assets/project-restaurant.svg"></div>
               <span class="text-xs font-semibold uppercase tracking-wider text-pink-400">Restaurant &amp; Hospitality | UK</span>
               <h3 class="font-display text-lg font-bold text-white mt-1.5">Competitor &amp; Local Search Strategy</h3>
               <p class="mt-2 text-sm text-slate-300 leading-relaxed">
@@ -1347,8 +1345,6 @@
       </div>
     </section>
 
-
-
     <!-- 12. Frequently Asked Questions -->
     <section id="faq" class="py-16 sm:py-20 bg-navy-900/40 border-y border-white/5">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1459,17 +1455,17 @@
           <div class="grid sm:grid-cols-2 gap-5">
             <div>
               <label for="name" class="block text-sm font-medium text-slate-300 mb-1.5">Full Name</label>
-              <input id="name" name="name" type="text" required class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-white/10 text-white focus:border-royal-500 focus:outline-none" placeholder="Enter your full name" />
+              <input id="name" autocomplete="name" name="name" type="text" required class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-white/10 text-white focus:border-royal-500 focus:outline-none" placeholder="Enter your full name" />
             </div>
             <div>
               <label for="email" class="block text-sm font-medium text-slate-300 mb-1.5">Email Address</label>
-              <input id="email" name="email" type="email" required class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-white/10 text-white focus:border-royal-500 focus:outline-none" placeholder="Enter your email address" />
+              <input id="email" autocomplete="email" name="email" type="email" required class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-white/10 text-white focus:border-royal-500 focus:outline-none" placeholder="Enter your email address" />
             </div>
           </div>
           <div class="grid sm:grid-cols-2 gap-5">
             <div>
               <label for="website" class="block text-sm font-medium text-slate-300 mb-1.5">Website URL</label>
-              <input id="website" name="website" type="url" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-white/10 text-white focus:border-royal-500 focus:outline-none" placeholder="https://yourwebsite.com" />
+              <input id="website" autocomplete="url" name="website" type="url" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-white/10 text-white focus:border-royal-500 focus:outline-none" placeholder="https://yourwebsite.com" />
             </div>
             <div>
               <label for="service" class="block text-sm font-medium text-slate-300 mb-1.5">Interested In</label>
@@ -1582,7 +1578,10 @@
     </div>
   </div>
 
-  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-xl bg-emerald-600 text-white text-sm font-semibold shadow-2xl translate-y-20 opacity-0 transition-all duration-300"></div>
-  <script src="js/main.js" defer></script>
+  <div id="toast" aria-atomic="true" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-xl bg-emerald-600 text-white text-sm font-semibold shadow-2xl translate-y-20 opacity-0 transition-all duration-300"></div>
+  <a href="#home" id="backTop" aria-label="Back to top" hidden>
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 19V5m-7 7 7-7 7 7"/></svg>
+  </a>
+  <script src="js/main.js?v=motion1" defer></script>
 </body>
 </html>

@@ -86,8 +86,7 @@ function enter(el, delay) {
   if (reduced.matches || el.contains(document.activeElement)) return;
   const distance = innerWidth < 768 ? 7 : 14;
   motion(el, [{opacity: 0, translate: '0 ' + distance + 'px'}, {opacity: 1, translate: '0 0'}], 560, delay);
-  el.querySelectorAll('.skill-bar').forEach(bar =>
-    motion(bar, [{transform:'scaleX(0)'}, {transform:'scaleX(1)'}], 900, delay));
+
 }
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => {
@@ -107,7 +106,7 @@ if ('IntersectionObserver' in window) {
     }
   }, {rootMargin:'0px 0px -4% 0px'});
   document.querySelectorAll('.reveal:not(#home *), #trust-signals .text-2xl').forEach(el => {
-    if (el.matches('#trust-signals .trust-signals-grid, #skills .grid, #tools .space-y-5, #approach .approach-steps, #why-me .grid')) {
+    if (el.matches('#trust-signals .trust-signals-grid, #process .approach-steps')) {
       for (const item of el.children) observer.observe(item);
     } else observer.observe(el);
   });
@@ -126,8 +125,11 @@ function updatePage() {
   pending = false;
   const end = document.documentElement.scrollHeight - innerHeight;
   const fraction = Math.max(0, Math.min(1, scrollY / Math.max(1, end)));
-  const bounds = timeline.getBoundingClientRect();
-  const amount = Math.max(0, Math.min(1, (innerHeight * .75 - bounds.top) / bounds.height));
+  if (timeline && line) {
+    const bounds = timeline.getBoundingClientRect();
+    const amount = Math.max(0, Math.min(1, (innerHeight * .75 - bounds.top) / Math.max(1, bounds.height)));
+    line.style.transform = 'scaleY(' + amount + ')';
+  }
   const current = destinations.filter(section => section.getBoundingClientRect().top <= 70 + innerHeight * .22).pop();
   const id = fraction >= .999 ? 'contact' : current?.id;
   if (activeId !== id) {
@@ -138,7 +140,6 @@ function updatePage() {
     });
   }
   progress.style.transform = 'scaleX(' + fraction + ')';
-  line.style.transform = 'scaleY(' + amount + ')';
   const hide = scrollY < innerHeight * .85;
   if (backTop.hidden !== hide) backTop.hidden = hide;
 }
@@ -200,7 +201,7 @@ document.querySelectorAll('.tools-marquee-track').forEach((track) => {
     items.forEach((item, idx) => {
       const n = idx + 1;
       const btn = item.querySelector('.approach-step-btn');
-      item.classList.toggle('is-complete', n < current);
+      item.classList.remove('is-complete');
       item.classList.toggle('is-active', n === current);
       if (btn) {
         if (n === current) btn.setAttribute('aria-current', 'step');
@@ -227,40 +228,101 @@ document.querySelectorAll('.tools-marquee-track').forEach((track) => {
   setStep(1);
 })();
 
-// Project filter tabs
-
-const filterAnimations = new Map();
-const filterBtns = document.querySelectorAll('.filter-btn');
-const projectCards = document.querySelectorAll('.project-card');
-filterBtns.forEach((btn) => {
-  btn.setAttribute('aria-pressed', btn.classList.contains('active'));
-  btn.addEventListener('click', () => {
-    if (btn.classList.contains('active')) return;
-    filterAnimations.forEach(animation => animation.cancel());
-    filterAnimations.clear();
-    let position = 0;
-    filterBtns.forEach((b) => b.classList.remove('active'));
-    btn.classList.add('active');
-    filterBtns.forEach(item => item.setAttribute('aria-pressed', item === btn));
-    const filter = btn.dataset.filter;
-    projectCards.forEach((card) => {
-      const cats = (card.dataset.category || '').split(' ');
-      if (filter === 'all' || cats.includes(filter)) {
-        card.classList.remove('hidden');
-        if (!reduced.matches && card.animate) {
-          const animation = card.animate([
-            {opacity: 0, translate: '0 10px'},
-            {opacity: 1, translate: '0 0'}
-          ], {duration: 280, delay: position++ * 40, easing: 'ease-out', fill: 'backwards'});
-          filterAnimations.set(card, animation);
-          animation.onfinish = () => filterAnimations.delete(card);
-        }
-      } else {
-        card.classList.add('hidden');
-      }
-    });
+// All nine controls address projects, including cards sharing the last viewport.
+(function initProjectsSlider() {
+  const track = document.getElementById('projectsTrack');
+  const slides = [...track.querySelectorAll('.project-slide')];
+  const prev = document.getElementById('projectsPrev');
+  const next = document.getElementById('projectsNext');
+  const counter = document.getElementById('projectsCounter');
+  const fill = document.getElementById('projectsProgressFill');
+  const group = document.getElementById('projectsDots');
+  const last = slides.length - 1;
+  const pad = n => String(n).padStart(2, '0');
+  let current = -1;
+  let target = null;
+  let drag = null;
+  const dots = slides.map((slide, index) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'projects-dot';
+    dot.setAttribute('aria-label', 'Go to project ' + (index + 1) + ', ' + slide.dataset.title);
+    dot.setAttribute('aria-controls', slide.id);
+    dot.addEventListener('click', () => select(index));
+    group.append(dot);
+    return dot;
   });
-});
+
+  function update(index) {
+    if (index === current) return;
+    current = index;
+    prev.disabled = current === 0;
+    next.disabled = current === last;
+    counter.textContent = pad(current + 1) + ' / ' + pad(slides.length);
+    fill.style.width = (current + 1) * 100 / slides.length + '%';
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('is-active', i === current);
+      dot.setAttribute('aria-pressed', String(i === current));
+      dot.tabIndex = i === current ? 0 : -1;
+    });
+  }
+
+  function select(index) {
+    update(Math.max(0, Math.min(index, last)));
+    const left = slides[current].offsetLeft - slides[0].offsetLeft;
+    target = Math.min(left, track.scrollWidth - track.clientWidth);
+    track.scrollTo({left: target, behavior: reduced.matches ? 'instant' : 'smooth'});
+  }
+  function manual() { target = null; }
+  function sync() {
+    if (target !== null || drag) return;
+    const step = slides[1].offsetLeft - slides[0].offsetLeft;
+    const atEnd = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
+    update(atEnd ? last : Math.max(0, Math.min(last, Math.round(track.scrollLeft / step))));
+  }
+  prev.addEventListener('click', () => select(current - 1));
+  next.addEventListener('click', () => select(current + 1));
+  function onKey(event) {
+    const keys = {ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: last};
+    if (!Object.hasOwn(keys, event.key) || event.altKey || event.metaKey || event.ctrlKey) return;
+    event.preventDefault();
+    select(keys[event.key]);
+    if (group.contains(event.target)) dots[current].focus({preventScroll:true});
+    else if (event.target !== track) slides[current].querySelector('a').focus({preventScroll:true});
+  }
+  track.addEventListener('keydown', onKey);
+  group.addEventListener('keydown', onKey);
+  track.addEventListener('focusin', event => {
+    const index = slides.indexOf(event.target.closest('.project-slide'));
+    if (index >= 0 && index !== current) select(index);
+  });
+  track.addEventListener('wheel', event => {
+    if (event.deltaX || event.shiftKey) manual();
+  }, {passive:true});
+  track.addEventListener('scroll', sync, {passive:true});
+  track.addEventListener('dragstart', e => e.preventDefault());
+  track.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    manual();
+    if (e.pointerType !== 'mouse' || e.target.closest('a,button')) return;
+    drag = {id:e.pointerId, x:e.clientX, left:track.scrollLeft};
+    track.setPointerCapture(e.pointerId);
+    track.classList.add('is-dragging');
+  });
+  track.addEventListener('pointermove', e => {
+    if (drag?.id === e.pointerId) track.scrollLeft = drag.left + drag.x - e.clientX;
+  });
+  track.addEventListener('lostpointercapture', e => {
+    if (drag?.id !== e.pointerId) return;
+    drag = null;
+    track.classList.remove('is-dragging');
+    sync();
+  });
+  update(0);
+  window.addEventListener('resize', () => select(current));
+  window.addEventListener('pageshow', sync);
+})();
+
 
 // Project detail modal
 const projectModal = document.getElementById('projectModal');
@@ -275,6 +337,7 @@ const serviceSelect = document.getElementById('service');
 let modalTrigger;
 function closeProjectModal() {
   if (!projectModal || projectModal.classList.contains('hidden')) return;
+  document.querySelectorAll('body > header, body > main, body > footer, #backTop, .sr-only[href]').forEach(el => el.inert = false);
   modalTrigger?.focus({preventScroll:true});
   projectModal.classList.add('hidden');
   projectModal.classList.remove('flex');
@@ -282,18 +345,27 @@ function closeProjectModal() {
 }
 
 document.querySelectorAll('.view-project-btn').forEach((btn) => {
-  btn.addEventListener('click', () => {
+  btn.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     const card = btn.closest('.project-card');
     if (!card || !projectModal) return;
+    event.preventDefault();
 
     modalIndustry.textContent = card.dataset.industry || '';
     modalTitle.textContent = card.dataset.title || '';
     modalDesc.textContent = card.dataset.description || '';
 
     const items = (card.dataset.contributions || '').split('|').filter(Boolean);
-    modalList.innerHTML = items
-      .map((item) => `<li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-royal-400 mt-2 shrink-0"></span><span>${item}</span></li>`)
-      .join('');
+    modalList.replaceChildren(...items.map(item => {
+      const li = document.createElement('li');
+      li.className = 'flex items-start gap-2.5';
+      const bullet = document.createElement('span');
+      bullet.className = 'w-1.5 h-1.5 rounded-full bg-royal-400 mt-2 shrink-0';
+      const text = document.createElement('span');
+      text.textContent = item;
+      li.append(bullet, text);
+      return li;
+    }));
 
     if (modalCta) {
       modalCta.dataset.service = card.dataset.service || '';
@@ -302,6 +374,7 @@ document.querySelectorAll('.view-project-btn').forEach((btn) => {
     projectModal.classList.remove('hidden');
     projectModal.classList.add('flex');
     document.body.style.overflow = 'hidden';
+    document.querySelectorAll('body > header, body > main, body > footer, #backTop, .sr-only[href]').forEach(el => el.inert = true);
     modalTrigger = btn;
     projectModal.firstElementChild.scrollTop = 0;
     modalClose.focus();
@@ -320,6 +393,7 @@ if (modalCta) {
   modalCta.addEventListener('click', () => {
     if (serviceSelect && modalCta.dataset.service) {
       serviceSelect.value = modalCta.dataset.service;
+      updateRequirements();
     }
     closeProjectModal();
   });
@@ -361,36 +435,79 @@ window.copyText = function (text, message) {
   }
 };
 
-// Prepare a draft locally. Only the visitor's mail app can send it.
+// The existing mail draft remains available offline and on static-only hosts.
 const contactForm = document.getElementById('contactForm');
 const submit = contactForm.querySelector('[type="submit"]');
+const website = contactForm.elements.website;
+let direct = false;
+function updateRequirements() {
+  website.required = serviceSelect.value === 'SEO Audit';
+  website.setCustomValidity(website.value && !/^https?:\/\//i.test(website.value)
+    ? 'Please enter a website starting with https:// or http://.' : '');
+}
+serviceSelect.addEventListener('change', updateRequirements);
+website.addEventListener('input', updateRequirements);
+updateRequirements();
+document.querySelectorAll('[data-audit-cta]').forEach(cta => {
+  cta.addEventListener('click', () => {
+    serviceSelect.value = 'SEO Audit';
+    updateRequirements();
+  });
+});
+function useDraft() {
+  direct = false;
+  submit.firstChild.data = 'Open Email Draft ';
+}
+if (location.protocol === 'https:' || location.hostname === 'localhost') {
+  fetch('/api/contact', {cache:'no-store'}).then(async response => {
+    if (response.ok && (await response.json()).message === 'ready' && !submit.disabled) {
+      direct = true;
+      submit.firstChild.data = 'Send Request ';
+    }
+  }).catch(useDraft);
+}
 contactForm.addEventListener('invalid', event => {
   if (event.target === contactForm.querySelector(':invalid')) {
-    showToast(event.target.labels[0].textContent + ' — ' + event.target.validationMessage, true);
+    showToast(event.target.labels[0].textContent + ' â€” ' + event.target.validationMessage, true);
   }
 }, true);
-contactForm.addEventListener('submit', event => {
+contactForm.addEventListener('submit', async event => {
   event.preventDefault();
   if (submit.disabled) return;
-  const values = new FormData(contactForm);
-  const subject = 'SEO enquiry: ' + (values.get('service') || 'General');
-  const body = ['Name: ' + values.get('name'), 'Email: ' + values.get('email'),
-    'Website: ' + (values.get('website') || '—'), '', values.get('message')].join('\r\n');
+  const fields = Object.fromEntries(new FormData(contactForm));
+  if (!fields.message.trim() || !fields.name.trim()) {
+    showToast('Please enter your name, service and target location.', true);
+    contactForm.elements[fields.name.trim() ? 'message' : 'name'].focus();
+    return;
+  }
   submit.disabled = true;
   submit.setAttribute('aria-busy', 'true');
   try {
-    const draft = contactForm.action + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    window.location.href = draft;
-    showToast('Draft prepared. Send it in your mail app. If it doesn’t open, email info@sagartamang1.com.np.');
+    if (direct) {
+      const response = await fetch('/api/contact', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(fields), signal:AbortSignal.timeout(12000)
+      });
+      if (response.status === 429) return showToast('Please wait a minute before trying again.', true);
+      if (response.status === 422) return showToast('Please check your website and contact details.', true);
+      if (!response.ok || (await response.json()).message !== 'accepted') throw Error('Delivery not confirmed');
+      showToast('Your request was accepted for delivery.');
+    } else {
+      const subject = 'SEO enquiry: ' + fields.service;
+      const body = ['Name: ' + fields.name, 'Email: ' + fields.email,
+        'Website: ' + fields.website, '', fields.message].join('\r\n');
+      window.location.href = contactForm.action + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      showToast('Send the draft in your mail app. If it doesnâ€™t open, email info@sagartamang1.com.np.');
+    }
   } catch {
-    showToast('Could not open your mail app. Please email info@sagartamang1.com.np.', true);
+    useDraft();
+    showToast('Delivery could not be confirmed. Your details are saved in the form. Use Open Email Draft to send manually.', true);
   } finally {
-    setTimeout(() => {
-      submit.disabled = false;
-      submit.removeAttribute('aria-busy');
-    }, 700);
+    submit.disabled = false;
+    submit.removeAttribute('aria-busy');
   }
 });
+
 
 // =========================================================
 // Interactive Himalayan Night Sky Canvas + Shooting Stars
@@ -533,7 +650,7 @@ contactForm.addEventListener('submit', event => {
 
 // Card Cursor Spotlight Glow
 // =========================================================
-document.querySelectorAll('.service-card, .project-card, #skills article').forEach((card) => {
+document.querySelectorAll('.service-card, .project-card').forEach((card) => {
   card.addEventListener('pointermove', (e) => {
     if (reduced.matches || e.pointerType !== 'mouse') return;
     const rect = card.getBoundingClientRect();

@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="On-Page SEO content structure, keyword mapping, and internal linking illustration">
+  <defs>
+    <linearGradient id="bg-onpage-d" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F0F9FF"/>
+      <stop offset="55%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+    <radialGradient id="glow-blue-1d" cx="25%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-cyan-1d" cx="82%" cy="78%" r="50%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-bar-1d" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0369A1"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="card-glass-1d" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#F8FCFF" stop-opacity="0.98"/>
+    </linearGradient>
+    <pattern id="dots-1d" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#0284C7" fill-opacity="0.15"/>
+    </pattern>
+    <filter id="shadow-1d" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0E7490" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <!-- Sunlit Sky Backdrop -->
+  <rect width="800" height="450" fill="url(#bg-onpage-d)"/>
+  <rect width="800" height="450" fill="url(#dots-1d)"/>
+  <rect width="800" height="450" fill="url(#glow-blue-1d)"/>
+  <rect width="800" height="450" fill="url(#glow-cyan-1d)"/>
+
+  <!-- Internal Link Curves -->
+  <path d="M510 175 C 570 175, 565 128, 615 128" fill="none" stroke="#0284C7" stroke-width="2.2" stroke-dasharray="5 5" opacity="0.7"/>
+  <path d="M510 235 C 575 235, 565 235, 615 235" fill="none" stroke="#2563EB" stroke-width="2.2" opacity="0.75"/>
+  <path d="M510 295 C 570 295, 565 340, 615 340" fill="none" stroke="#059669" stroke-width="2.2" stroke-dasharray="5 5" opacity="0.7"/>
+
+  <!-- Main Webpage / SERP Inspector Card -->
+  <g filter="url(#shadow-1d)">
+    <rect x="64" y="48" width="446" height="354" rx="18" fill="url(#card-glass-1d)" stroke="#0284C7" stroke-opacity="0.22" stroke-width="1.5"/>
+    <!-- Browser Top Bar -->
+    <rect x="64" y="48" width="446" height="46" rx="18" fill="#EFF6FF"/>
+    <rect x="64" y="76" width="446" height="18" fill="#EFF6FF"/>
+    <line x1="64" y1="94" x2="510" y2="94" stroke="#BAE6FD" stroke-width="1"/>
+    <circle cx="90" cy="71" r="5.5" fill="#EF4444"/>
+    <circle cx="109" cy="71" r="5.5" fill="#F59E0B"/>
+    <circle cx="128" cy="71" r="5.5" fill="#10B981"/>
+    <!-- URL / Search Pill -->
+    <rect x="150" y="59" width="278" height="24" rx="12" fill="#FFFFFF" stroke="#BAE6FD"/>
+    <circle cx="166" cy="71" r="4.5" fill="none" stroke="#0284C7" stroke-width="1.6"/>
+    <line x1="169.5" y1="74.5" x2="173" y2="78" stroke="#0284C7" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="182" y="68" width="146" height="6" rx="3" fill="#0284C7" opacity="0.45"/>
+    <rect x="440" y="59" width="52" height="24" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-opacity="0.5"/>
+    <text x="466" y="75" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#047857">SEO</text>
+
+    <!-- H1 Hierarchy Block -->
+    <rect x="88" y="114" width="398" height="64" rx="12" fill="#F0F9FF" stroke="#0284C7" stroke-opacity="0.32"/>
+    <rect x="102" y="128" width="42" height="22" rx="6" fill="url(#accent-bar-1d)"/>
+    <text x="123" y="143" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="800" fill="#FFFFFF">H1</text>
+    <rect x="156" y="130" width="234" height="10" rx="5" fill="#0C1A33"/>
+    <rect x="156" y="149" width="170" height="7" rx="3.5" fill="#64748B"/>
+    <rect x="412" y="129" width="60" height="22" rx="11" fill="#ECFDF5" stroke="#10B981" stroke-opacity="0.45"/>
+    <text x="442" y="144" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#047857">100%</text>
+
+    <!-- H2 & Content Blocks -->
+    <rect x="88" y="192" width="398" height="54" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <rect x="102" y="207" width="42" height="22" rx="6" fill="#E0F2FE" stroke="#0284C7" stroke-opacity="0.4"/>
+    <text x="123" y="222" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0369A1">H2</text>
+    <rect x="156" y="208" width="195" height="8" rx="4" fill="#334155"/>
+    <rect x="156" y="224" width="255" height="6" rx="3" fill="#94A3B8"/>
+    <circle cx="458" cy="219" r="9" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+    <path d="M454 219 l3 3 l5 -6" fill="none" stroke="#0284C7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Meta & Keyword Pills Row -->
+    <rect x="88" y="260" width="398" height="58" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="104" y="280" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#0369A1" letter-spacing="0.06em">KEYWORD MAPPING &amp; SEARCH INTENT</text>
+    <rect x="104" y="288" width="96" height="20" rx="10" fill="#DBEAFE" stroke="#3B82F6" stroke-opacity="0.4"/>
+    <text x="152" y="302" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#1D4ED8">Primary KW</text>
+    <rect x="208" y="288" width="94" height="20" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-opacity="0.4"/>
+    <text x="255" y="302" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#0369A1">Buyer Intent</text>
+    <rect x="310" y="288" width="84" height="20" rx="10" fill="#D1FAE5" stroke="#10B981" stroke-opacity="0.4"/>
+    <text x="352" y="302" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#047857">Meta CTR</text>
+    <rect x="402" y="288" width="70" height="20" rx="10" fill="#EDE9FE" stroke="#8B5CF6" stroke-opacity="0.4"/>
+    <text x="437" y="302" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#6D28D9">Alt Tags</text>
+
+    <!-- Optimization Progress Footer -->
+    <rect x="88" y="332" width="398" height="50" rx="12" fill="#F0F9FF" stroke="#BAE6FD"/>
+    <text x="106" y="352" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0C1A33">On-Page Relevance Score</text>
+    <text x="468" y="352" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="800" fill="#0284C7">96 / 100</text>
+    <rect x="106" y="363" width="362" height="7" rx="3.5" fill="#CBD5E1"/>
+    <rect x="106" y="363" width="344" height="7" rx="3.5" fill="url(#accent-bar-1d)"/>
+  </g>
+
+  <!-- Right Side Connected Pillar Cards (Internal Linking) -->
+  <g filter="url(#shadow-1d)">
+    <!-- Node 1 -->
+    <rect x="615" y="88" width="128" height="78" rx="14" fill="url(#card-glass-1d)" stroke="#0284C7" stroke-opacity="0.32"/>
+    <circle cx="640" cy="116" r="11" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+    <path d="M635 116 h10 M640 111 v10" stroke="#0369A1" stroke-width="1.6" stroke-linecap="round"/>
+    <text x="660" y="120" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#0C1A33">Pillar Page</text>
+    <rect x="630" y="140" width="96" height="6" rx="3" fill="#0284C7" opacity="0.65"/>
+    <rect x="630" y="151" width="66" height="5" rx="2.5" fill="#94A3B8"/>
+
+    <!-- Node 2 -->
+    <rect x="615" y="192" width="128" height="84" rx="14" fill="url(#card-glass-1d)" stroke="#2563EB" stroke-opacity="0.35"/>
+    <circle cx="640" cy="222" r="12" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+    <path d="M636 222 a3.5 3.5 0 0 1 3.5 -3.5 h3 M644 222 a3.5 3.5 0 0 1 -3.5 3.5 h-3 M638 222 h4" fill="none" stroke="#1D4ED8" stroke-width="1.6" stroke-linecap="round"/>
+    <text x="660" y="220" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#0C1A33">Internal</text>
+    <text x="660" y="234" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#0369A1">Link Hub</text>
+    <rect x="630" y="250" width="96" height="6" rx="3" fill="#2563EB" opacity="0.65"/>
+    <rect x="630" y="261" width="74" height="5" rx="2.5" fill="#94A3B8"/>
+
+    <!-- Node 3 -->
+    <rect x="615" y="302" width="128" height="78" rx="14" fill="url(#card-glass-1d)" stroke="#10B981" stroke-opacity="0.38"/>
+    <circle cx="640" cy="330" r="11" fill="#D1FAE5" stroke="#059669" stroke-width="1.5"/>
+    <path d="M635 333 l3.5 -3.5 l2.5 2.5 l4.5 -5.5" fill="none" stroke="#047857" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="660" y="334" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#0C1A33">Top SERP</text>
+    <rect x="630" y="354" width="88" height="6" rx="3" fill="#059669" opacity="0.65"/>
+    <rect x="630" y="365" width="58" height="5" rx="2.5" fill="#94A3B8"/>
+  </g>
+
+  <!-- Connector Anchor Dots -->
+  <circle cx="510" cy="175" r="4.5" fill="#0284C7"/>
+  <circle cx="510" cy="235" r="4.5" fill="#2563EB"/>
+  <circle cx="510" cy="295" r="4.5" fill="#059669"/>
+  <circle cx="615" cy="128" r="4.5" fill="#0284C7"/>
+  <circle cx="615" cy="235" r="4.5" fill="#2563EB"/>
+  <circle cx="615" cy="340" r="4.5" fill="#059669"/>
+</svg>

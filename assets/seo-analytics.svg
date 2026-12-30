@@ -1,4 +1,126 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 148" width="288" height="148" stroke="#112544" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
- <g stroke="none"><path fill="#ff83b6" opacity=".16" d="M26 86Q14 38 78 28T172 17Q254 -5 268 62T205 132H75Q24 132 26 86"/><ellipse fill="#112544" opacity=".26" cx="145" cy="133" rx="114" ry="6"/></g>
- <g transform="translate(31 31) scale(0.83)"><path d="M0 -11 Q1 -1 10 0 Q1 1 0 11 Q-1 1 -10 0 Q-1 -1 0 -11" fill="#ffca52"/></g><g transform="translate(266 37) scale(0.86)"><path d="M0 -11 Q1 -1 10 0 Q1 1 0 11 Q-1 1 -10 0 Q-1 -1 0 -11" fill="#ffca52"/></g><g transform="translate(21 92) scale(0.54)"><path d="M0 -11 Q1 -1 10 0 Q1 1 0 11 Q-1 1 -10 0 Q-1 -1 0 -11" fill="#ffca52"/></g><rect x="130" y="27" width="118" height="94" rx="11" fill="#fffdf6"/><path d="M130 47h118" fill="none"/><circle cx="142" cy="37" r="2" fill="#ff83b6"/><circle cx="151" cy="37" r="2" fill="#ffca52"/><circle cx="160" cy="37" r="2" fill="#77dcff"/><rect x="147" y="92" width="15" height="18" rx="3" fill="#ff83b6"/><rect x="170" y="83" width="15" height="27" rx="3" fill="#ffca52"/><rect x="193" y="76" width="15" height="34" rx="3" fill="#ff83b6"/><rect x="216" y="65" width="15" height="45" rx="3" fill="#54dcb6"/><path d="M144 82l27 -15 15 2 38 -28m-18 0h18v17" fill="none"/><rect x="59" y="117" width="22" height="15" rx="7" fill="#ff83b6"/><rect x="88" y="117" width="22" height="15" rx="7" fill="#ff83b6"/><rect x="56" y="83" width="56" height="42" rx="15" fill="#fffdf6"/><rect x="71" y="97" width="25" height="14" rx="5" fill="#ff83b6"/><circle cx="83" cy="104" r="2" fill="#fffdf6"/><path d="M60 94q-19 -2 -19 20l12 1 8 -11" fill="#ff83b6"/><circle cx="45" cy="114" r="9" fill="#fffdf6"/><g transform="rotate(-34 108 101)"><rect x="103" y="94" width="36" height="14" rx="7" fill="#ff83b6"/><circle cx="140" cy="101" r="10" fill="#fffdf6"/></g><g transform="rotate(4 84 66)"><path d="M82 39V23" fill="none"/><circle cx="82" cy="19" r="6" fill="#ffca52"/><rect x="36" y="51" width="93" height="25" rx="9" fill="#ff83b6"/><rect x="44" y="32" width="78" height="58" rx="22" fill="#fffdf6"/><rect x="53" y="43" width="62" height="38" rx="15" fill="#112544"/><path stroke="#77dcff" fill="none" d="M71 64q5 -11 10 0m17 0q5 -11 10 0"/><path stroke="#fff" fill="none" d="M86 70q4 5 9 0"/><path stroke="#ff9eab" d="M64 68h5m40 0h5"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280" width="360" height="280" role="img" aria-label="SEO Analytics and Reporting isometric illustration">
+  <defs>
+    <linearGradient id="ana-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F472B6"/>
+      <stop offset="100%" stop-color="#DB2777"/>
+    </linearGradient>
+    <linearGradient id="ana-side" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#BE185D"/>
+      <stop offset="100%" stop-color="#9D174D"/>
+    </linearGradient>
+    <linearGradient id="win-b-a" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+    <linearGradient id="win-f-a" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Back Isometric Search Console Window -->
+  <g transform="translate(178 14) matrix(0.866 0.5 0 1 0 0)">
+    <rect x="0" y="0" width="166" height="108" rx="6" fill="url(#win-b-a)"/>
+    <circle cx="11" cy="9" r="2.2" fill="#FFFFFF" opacity="0.9"/>
+    <circle cx="19" cy="9" r="2.2" fill="#FFFFFF" opacity="0.9"/>
+    <circle cx="27" cy="9" r="2.2" fill="#FFFFFF" opacity="0.9"/>
+    <rect x="8" y="18" width="150" height="82" rx="4" fill="#FFFFFF"/>
+    <!-- Dual Growth Area Graph -->
+    <polygon points="18,86 48,74 78,66 108,48 146,30 146,86" fill="#FCE7F3"/>
+    <polyline points="18,86 48,74 78,66 108,48 146,30" fill="none" stroke="#EC4899" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="18,86 48,80 78,72 108,62 146,48" fill="none" stroke="#3B82F6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="146" cy="30" r="4" fill="#DB2777"/>
+  </g>
+
+  <!-- Isometric Laptop Base & Screen -->
+  <g>
+    <polygon points="74,178 192,112 318,185 200,251" fill="#0F172A" opacity="0.14"/>
+    <polygon points="74,174 200,247 318,181 318,187 200,253 74,180" fill="#94A3B8"/>
+    <polygon points="74,174 192,108 318,181 200,247" fill="url(#win-f-a)" stroke="#CBD5E1" stroke-width="1"/>
+    <polygon points="122,168 184,133 274,185 212,220" fill="#E2E8F0"/>
+    <g fill="#CBD5E1">
+      <polygon points="134,167 156,154 166,160 144,173"/>
+      <polygon points="160,152 182,139 192,145 170,158"/>
+      <polygon points="150,176 172,163 182,169 160,182"/>
+      <polygon points="176,161 198,148 208,154 186,167"/>
+      <polygon points="202,166 226,152 236,158 212,172"/>
+      <polygon points="182,190 220,168 232,175 194,197"/>
+    </g>
+    <g transform="translate(170 68) matrix(0.866 0.5 0 1 0 0)">
+      <rect x="0" y="0" width="144" height="92" rx="6" fill="#CBD5E1"/>
+      <rect x="6" y="7" width="132" height="78" rx="3" fill="#1E293B"/>
+    </g>
+  </g>
+
+  <!-- Front Isometric GA4 KPI Window -->
+  <g transform="translate(134 44) matrix(0.866 0.5 0 1 0 0)">
+    <rect x="0" y="0" width="152" height="104" rx="6" fill="url(#win-f-a)" stroke="#CBD5E1" stroke-width="0.8"/>
+    <circle cx="10" cy="8.5" r="2" fill="#FFFFFF"/>
+    <circle cx="17" cy="8.5" r="2" fill="#FFFFFF"/>
+    <circle cx="24" cy="8.5" r="2" fill="#FFFFFF"/>
+    <!-- Left Card: KPI Bars -->
+    <rect x="8" y="17" width="84" height="78" rx="4" fill="#FFFFFF"/>
+    <rect x="16" y="56" width="8" height="28" rx="3" fill="#CBD5E1"/>
+    <rect x="29" y="46" width="8" height="38" rx="3" fill="#94A3B8"/>
+    <rect x="42" y="38" width="8" height="46" rx="3" fill="#64748B"/>
+    <rect x="55" y="30" width="8" height="54" rx="3" fill="#EC4899"/>
+    <rect x="68" y="24" width="8" height="60" rx="3" fill="#DB2777"/>
+    <!-- Right Card: Ring -->
+    <rect x="98" y="17" width="46" height="78" rx="4" fill="#FFFFFF"/>
+    <circle cx="121" cy="54" r="15" fill="none" stroke="#E2E8F0" stroke-width="5"/>
+    <circle cx="121" cy="54" r="15" fill="none" stroke="#EC4899" stroke-width="5" stroke-dasharray="76 96" transform="rotate(-90 121 54)"/>
+    <text x="121" y="57.5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" font-weight="800" fill="#1E293B">84%</text>
+  </g>
+
+  <!-- Floating Report Connector & Mini KPI Card -->
+  <g stroke="#CBD5E1" stroke-width="1.2" fill="none">
+    <polyline points="94,76 122,60 122,118"/>
+    <circle cx="94" cy="76" r="2.5" fill="#EC4899" stroke="none"/>
+  </g>
+  <g transform="translate(52 62) matrix(0.866 -0.5 0 1 0 0)">
+    <rect x="0" y="0" width="44" height="26" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="8" y="16" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#DB2777">+148%</text>
+  </g>
+
+  <!-- Giant Extruded 3D Pie Chart & Rising 3D Isometric Columns Centerpiece -->
+  <g transform="translate(136 154)">
+    <!-- 3D Pie Base -->
+    <ellipse cx="4" cy="4" rx="40" ry="44" transform="rotate(-24)" fill="#64748B"/>
+    <ellipse cx="0" cy="0" rx="40" ry="44" transform="rotate(-24)" fill="#94A3B8"/>
+    <path d="M0,0 L-12,-40 A40,44 -24 0,1 34,-20 Z" fill="#CBD5E1"/>
+    <!-- Popped Extruded Pink/Rose Slice -->
+    <g transform="translate(-9 -7)">
+      <path d="M0,0 L-28,28 L-20,32 L8,4 Z" fill="url(#ana-side)"/>
+      <path d="M0,0 L-16,-40 A40,44 -24 0,0 -28,28 Z" fill="url(#ana-accent)"/>
+      <path d="M-16,-40 L-8,-36 A40,44 -24 0,0 -20,32 L-28,28 A40,44 -24 0,1 -16,-40 Z" fill="#BE185D"/>
+    </g>
+  </g>
+
+  <!-- Extruded 3D Isometric Bar Columns (Bottom Center-Right) -->
+  <g transform="translate(168 182)">
+    <!-- Bar 1 -->
+    <polygon points="0,38 14,31 28,38 14,45" fill="#CBD5E1"/>
+    <polygon points="0,38 14,45 14,62 0,55" fill="#94A3B8"/>
+    <polygon points="14,45 28,38 28,55 14,62" fill="#64748B"/>
+    <!-- Bar 2 -->
+    <polygon points="24,26 38,19 52,26 38,33" fill="#F9A8D4"/>
+    <polygon points="24,26 38,33 38,62 24,55" fill="#EC4899"/>
+    <polygon points="38,33 52,26 52,55 38,62" fill="#BE185D"/>
+    <!-- Bar 3 (Tallest) -->
+    <polygon points="48,12 62,5 76,12 62,19" fill="#F472B6"/>
+    <polygon points="48,12 62,19 62,62 48,55" fill="#DB2777"/>
+    <polygon points="62,19 76,12 76,55 62,62" fill="#9D174D"/>
+  </g>
+
+  <!-- Isometric Progress Donut Rings -->
+  <g transform="translate(64 230) scale(1 0.58)">
+    <circle cx="0" cy="0" r="23" fill="none" stroke="#CBD5E1" stroke-width="7"/>
+    <circle cx="0" cy="0" r="23" fill="none" stroke="#94A3B8" stroke-width="7" stroke-dasharray="94 145" stroke-linecap="round" transform="rotate(140)"/>
+    <text x="0" y="5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#64748B">68%</text>
+  </g>
+  <g transform="translate(274 248) scale(1 0.58)">
+    <circle cx="0" cy="0" r="24" fill="none" stroke="#CBD5E1" stroke-width="7.5"/>
+    <circle cx="0" cy="0" r="24" fill="none" stroke="#EC4899" stroke-width="7.5" stroke-dasharray="134 152" stroke-linecap="round" transform="rotate(-80)"/>
+    <text x="0" y="5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#64748B">92%</text>
+  </g>
 </svg>

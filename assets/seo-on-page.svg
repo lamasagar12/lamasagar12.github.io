@@ -1,4 +1,130 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 148" width="288" height="148" stroke="#112544" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
- <g stroke="none"><path fill="#48d0fa" opacity=".16" d="M26 86Q14 38 78 28T172 17Q254 -5 268 62T205 132H75Q24 132 26 86"/><ellipse fill="#112544" opacity=".26" cx="145" cy="133" rx="114" ry="6"/></g>
- <g transform="translate(31 31) scale(0.83)"><path d="M0 -11 Q1 -1 10 0 Q1 1 0 11 Q-1 1 -10 0 Q-1 -1 0 -11" fill="#ffca52"/></g><g transform="translate(266 37) scale(0.86)"><path d="M0 -11 Q1 -1 10 0 Q1 1 0 11 Q-1 1 -10 0 Q-1 -1 0 -11" fill="#ffca52"/></g><g transform="translate(21 92) scale(0.54)"><path d="M0 -11 Q1 -1 10 0 Q1 1 0 11 Q-1 1 -10 0 Q-1 -1 0 -11" fill="#ffca52"/></g><rect x="130" y="27" width="118" height="94" rx="11" fill="#fffdf6"/><path d="M130 47h118" fill="none"/><circle cx="142" cy="37" r="2" fill="#48d0fa"/><circle cx="151" cy="37" r="2" fill="#ffca52"/><circle cx="160" cy="37" r="2" fill="#77dcff"/><rect x="144" y="57" width="66" height="11" rx="4" fill="#48d0fa"/><path d="M145 80h76m-76 12h57m-57 12h36" fill="none"/><circle cx="231" cy="101" r="22" fill="#53e0b4"/><path d="M221 101l7 7 14 -16" fill="none"/><rect x="59" y="117" width="22" height="15" rx="7" fill="#48d0fa"/><rect x="88" y="117" width="22" height="15" rx="7" fill="#48d0fa"/><rect x="56" y="83" width="56" height="42" rx="15" fill="#fffdf6"/><rect x="71" y="97" width="25" height="14" rx="5" fill="#48d0fa"/><circle cx="83" cy="104" r="2" fill="#fffdf6"/><path d="M60 94q-19 -2 -19 20l12 1 8 -11" fill="#48d0fa"/><circle cx="45" cy="114" r="9" fill="#fffdf6"/><g transform="rotate(-28 108 101)"><rect x="103" y="94" width="36" height="14" rx="7" fill="#48d0fa"/><circle cx="140" cy="101" r="10" fill="#fffdf6"/></g><g transform="rotate(5 84 66)"><path d="M82 39V23" fill="none"/><circle cx="82" cy="19" r="6" fill="#ffca52"/><rect x="36" y="51" width="93" height="25" rx="9" fill="#48d0fa"/><rect x="44" y="32" width="78" height="58" rx="22" fill="#fffdf6"/><rect x="53" y="43" width="62" height="38" rx="15" fill="#112544"/><path stroke="#77dcff" fill="none" d="M71 64q5 -11 10 0m17 0q5 -11 10 0"/><path stroke="#fff" fill="none" d="M86 70q4 5 9 0"/><path stroke="#ff9eab" d="M64 68h5m40 0h5"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280" width="360" height="280" role="img" aria-label="On-Page SEO isometric illustration">
+  <defs>
+    <linearGradient id="onp-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="onp-side" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0369A1"/>
+      <stop offset="100%" stop-color="#075985"/>
+    </linearGradient>
+    <linearGradient id="win-b-o" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+    <linearGradient id="win-f-o" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Back Isometric SERP Preview Window -->
+  <g transform="translate(178 14) matrix(0.866 0.5 0 1 0 0)">
+    <rect x="0" y="0" width="166" height="108" rx="6" fill="url(#win-b-o)"/>
+    <circle cx="11" cy="9" r="2.2" fill="#FFFFFF" opacity="0.9"/>
+    <circle cx="19" cy="9" r="2.2" fill="#FFFFFF" opacity="0.9"/>
+    <circle cx="27" cy="9" r="2.2" fill="#FFFFFF" opacity="0.9"/>
+    <rect x="8" y="18" width="150" height="82" rx="4" fill="#FFFFFF"/>
+    <!-- Search Bar -->
+    <rect x="18" y="26" width="130" height="14" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="26" y="31" width="64" height="4" rx="2" fill="#0284C7"/>
+    <!-- SERP Results -->
+    <rect x="18" y="48" width="84" height="6" rx="3" fill="#0284C7"/>
+    <rect x="18" y="58" width="122" height="4" rx="2" fill="#94A3B8"/>
+    <rect x="18" y="66" width="104" height="4" rx="2" fill="#CBD5E1"/>
+    <rect x="18" y="78" width="76" height="6" rx="3" fill="#64748B"/>
+    <rect x="18" y="88" width="112" height="4" rx="2" fill="#CBD5E1"/>
+  </g>
+
+  <!-- Isometric Laptop Base & Screen -->
+  <g>
+    <polygon points="74,178 192,112 318,185 200,251" fill="#0F172A" opacity="0.14"/>
+    <polygon points="74,174 200,247 318,181 318,187 200,253 74,180" fill="#94A3B8"/>
+    <polygon points="74,174 192,108 318,181 200,247" fill="url(#win-f-o)" stroke="#CBD5E1" stroke-width="1"/>
+    <polygon points="122,168 184,133 274,185 212,220" fill="#E2E8F0"/>
+    <g fill="#CBD5E1">
+      <polygon points="134,167 156,154 166,160 144,173"/>
+      <polygon points="160,152 182,139 192,145 170,158"/>
+      <polygon points="150,176 172,163 182,169 160,182"/>
+      <polygon points="176,161 198,148 208,154 186,167"/>
+      <polygon points="202,166 226,152 236,158 212,172"/>
+      <polygon points="182,190 220,168 232,175 194,197"/>
+    </g>
+    <g transform="translate(170 68) matrix(0.866 0.5 0 1 0 0)">
+      <rect x="0" y="0" width="144" height="92" rx="6" fill="#CBD5E1"/>
+      <rect x="6" y="7" width="132" height="78" rx="3" fill="#1E293B"/>
+    </g>
+  </g>
+
+  <!-- Front Isometric On-Page Heading Hierarchy Window -->
+  <g transform="translate(134 44) matrix(0.866 0.5 0 1 0 0)">
+    <rect x="0" y="0" width="152" height="104" rx="6" fill="url(#win-f-o)" stroke="#CBD5E1" stroke-width="0.8"/>
+    <circle cx="10" cy="8.5" r="2" fill="#FFFFFF"/>
+    <circle cx="17" cy="8.5" r="2" fill="#FFFFFF"/>
+    <circle cx="24" cy="8.5" r="2" fill="#FFFFFF"/>
+    <rect x="8" y="17" width="136" height="78" rx="4" fill="#FFFFFF"/>
+    <!-- H1 Tag Row -->
+    <rect x="16" y="25" width="24" height="13" rx="4" fill="#0284C7"/>
+    <text x="28" y="34.5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" font-weight="800" fill="#FFFFFF">H1</text>
+    <rect x="46" y="28" width="88" height="7" rx="3.5" fill="#1E293B"/>
+    <!-- H2 Tag Row -->
+    <rect x="16" y="45" width="24" height="12" rx="4" fill="#38BDF8"/>
+    <text x="28" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" font-weight="800" fill="#FFFFFF">H2</text>
+    <rect x="46" y="48" width="70" height="6" rx="3" fill="#64748B"/>
+    <!-- Keyword Pills -->
+    <rect x="16" y="65" width="38" height="11" rx="5.5" fill="#E0F2FE"/>
+    <rect x="59" y="65" width="44" height="11" rx="5.5" fill="#DBEAFE"/>
+    <rect x="108" y="65" width="26" height="11" rx="5.5" fill="#D1FAE5"/>
+    <rect x="16" y="81" width="118" height="5" rx="2.5" fill="#E2E8F0"/>
+  </g>
+
+  <!-- Floating Keyword Tag Card (Top Left) + Leader Line -->
+  <g stroke="#CBD5E1" stroke-width="1.2" fill="none">
+    <polyline points="96,76 122,62 122,118"/>
+    <circle cx="96" cy="76" r="2.5" fill="#0284C7" stroke="none"/>
+  </g>
+  <g transform="translate(52 66) matrix(0.866 -0.5 0 1 0 0)">
+    <rect x="0" y="0" width="44" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <circle cx="10" cy="11" r="4" fill="#38BDF8"/>
+    <rect x="18" y="9" width="20" height="4" rx="2" fill="#475569"/>
+  </g>
+
+  <!-- Giant Extruded 3D Sky-Blue Magnifying Glass -->
+  <g transform="translate(154 150)">
+    <!-- Handle Extrusion -->
+    <path d="M24,22 L54,52 C58,56 58,62 54,66 L48,72 C44,76 38,76 34,72 L4,42 Z" fill="url(#onp-side)"/>
+    <path d="M20,24 L50,54 C53,57 53,61 50,64 L46,68 C43,71 39,71 36,68 L6,38 Z" fill="url(#onp-accent)"/>
+    <!-- Lens Ring Extrusion -->
+    <circle cx="6" cy="-4" r="39" fill="url(#onp-side)"/>
+    <circle cx="-2" cy="0" r="39" fill="url(#onp-accent)"/>
+    <!-- Glass Lens -->
+    <circle cx="-2" cy="0" r="27" fill="#E0F2FE"/>
+    <circle cx="-2" cy="0" r="24" fill="#FFFFFF"/>
+    <!-- Highlighted Check & Ranking Bars inside Lens -->
+    <rect x="-15" y="-10" width="26" height="5" rx="2.5" fill="#0284C7"/>
+    <rect x="-15" y="-1" width="18" height="4.5" rx="2.25" fill="#94A3B8"/>
+    <rect x="-15" y="7" width="22" height="4.5" rx="2.25" fill="#38BDF8"/>
+    <!-- Lens Glint -->
+    <path d="M-18,-14 A22,22 0 0,1 6,-22" fill="none" stroke="#BAE6FD" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Floating Mini Page Card (Bottom Left) -->
+  <g transform="translate(68 228)">
+    <polygon points="0,16 38,-2 68,14 30,32" fill="#94A3B8"/>
+    <polygon points="0,13 38,-5 68,11 30,29" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+    <polygon points="10,13 34,2 42,6 18,17" fill="#0284C7"/>
+    <polygon points="20,18 48,5 54,8 26,21" fill="#CBD5E1"/>
+  </g>
+
+  <!-- Isometric Progress Donut Rings -->
+  <g transform="translate(58 164) scale(1 0.58)">
+    <circle cx="0" cy="0" r="23" fill="none" stroke="#CBD5E1" stroke-width="7"/>
+    <circle cx="0" cy="0" r="23" fill="none" stroke="#0284C7" stroke-width="7" stroke-dasharray="118 145" stroke-linecap="round" transform="rotate(-80)"/>
+    <text x="0" y="5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#64748B">95%</text>
+  </g>
+  <g transform="translate(274 248) scale(1 0.58)">
+    <circle cx="0" cy="0" r="22" fill="none" stroke="#CBD5E1" stroke-width="7"/>
+    <circle cx="0" cy="0" r="22" fill="none" stroke="#38BDF8" stroke-width="7" stroke-dasharray="92 140" stroke-linecap="round" transform="rotate(15)"/>
+    <text x="0" y="5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#64748B">CTR</text>
+  </g>
 </svg>

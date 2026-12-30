@@ -1,4 +1,130 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 148" width="288" height="148" stroke="#112544" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
- <g stroke="none"><path fill="#bd96ff" opacity=".16" d="M26 86Q14 38 78 28T172 17Q254 -5 268 62T205 132H75Q24 132 26 86"/><ellipse fill="#112544" opacity=".26" cx="145" cy="133" rx="114" ry="6"/></g>
- <g transform="translate(31 31) scale(0.83)"><path d="M0 -11 Q1 -1 10 0 Q1 1 0 11 Q-1 1 -10 0 Q-1 -1 0 -11" fill="#ffca52"/></g><g transform="translate(266 37) scale(0.86)"><path d="M0 -11 Q1 -1 10 0 Q1 1 0 11 Q-1 1 -10 0 Q-1 -1 0 -11" fill="#ffca52"/></g><g transform="translate(21 92) scale(0.54)"><path d="M0 -11 Q1 -1 10 0 Q1 1 0 11 Q-1 1 -10 0 Q-1 -1 0 -11" fill="#ffca52"/></g><g transform="rotate(7 192 82)"><rect x="148" y="22" width="88" height="109" rx="7" fill="#bd96ff"/><rect x="139" y="16" width="88" height="107" rx="7" fill="#fffdf6"/><rect x="151" y="29" width="62" height="27" rx="4" fill="#d7edff"/><path d="M153 54l18 -16 17 16 10 -10 13 10" fill="#bd96ff"/><path d="M152 71h49M152 83h34M152 95h45M152 107h23" fill="none"/></g><g transform="translate(239 53) rotate(34)"><rect x="-9" y="-11" width="18" height="77" rx="4" fill="#ffca52"/><rect x="-9" y="-12" width="18" height="15" rx="4" fill="#ff8291"/><path d="M-9 65l9 19 9 -19Z" fill="#fffdf6"/><path d="M0 14v42" fill="none"/></g><rect x="59" y="117" width="22" height="15" rx="7" fill="#bd96ff"/><rect x="88" y="117" width="22" height="15" rx="7" fill="#bd96ff"/><rect x="56" y="83" width="56" height="42" rx="15" fill="#fffdf6"/><rect x="71" y="97" width="25" height="14" rx="5" fill="#bd96ff"/><circle cx="83" cy="104" r="2" fill="#fffdf6"/><path d="M60 94q-19 -2 -19 20l12 1 8 -11" fill="#bd96ff"/><circle cx="45" cy="114" r="9" fill="#fffdf6"/><g transform="rotate(-21 108 101)"><rect x="103" y="94" width="36" height="14" rx="7" fill="#bd96ff"/><circle cx="140" cy="101" r="10" fill="#fffdf6"/></g><g transform="rotate(-10 84 66)"><path d="M82 39V23" fill="none"/><circle cx="82" cy="19" r="6" fill="#ffca52"/><rect x="36" y="51" width="93" height="25" rx="9" fill="#bd96ff"/><rect x="44" y="32" width="78" height="58" rx="22" fill="#fffdf6"/><rect x="53" y="43" width="62" height="38" rx="15" fill="#112544"/><rect x="74" y="55" width="6" height="14" rx="3" fill="#77dcff"/><rect x="99" y="55" width="6" height="14" rx="3" fill="#77dcff"/><path stroke="#fff" fill="none" d="M86 70q4 5 9 0"/><path stroke="#ff9eab" d="M64 68h5m40 0h5"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280" width="360" height="280" role="img" aria-label="SEO Content Strategy isometric illustration">
+  <defs>
+    <linearGradient id="cnt-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="cnt-side" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6D28D9"/>
+      <stop offset="100%" stop-color="#5B21B6"/>
+    </linearGradient>
+    <linearGradient id="win-b-c" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+    <linearGradient id="win-f-c" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Back Isometric Content Calendar Window -->
+  <g transform="translate(178 14) matrix(0.866 0.5 0 1 0 0)">
+    <rect x="0" y="0" width="166" height="106" rx="6" fill="url(#win-b-c)"/>
+    <circle cx="11" cy="9" r="2.2" fill="#FFFFFF" opacity="0.9"/>
+    <circle cx="19" cy="9" r="2.2" fill="#FFFFFF" opacity="0.9"/>
+    <circle cx="27" cy="9" r="2.2" fill="#FFFFFF" opacity="0.9"/>
+    <rect x="8" y="18" width="150" height="80" rx="4" fill="#FFFFFF"/>
+    <!-- Calendar Grid Cells -->
+    <g>
+      <rect x="18" y="26" width="26" height="18" rx="3" fill="#EDE9FE"/>
+      <rect x="50" y="26" width="26" height="18" rx="3" fill="#F1F5F9"/>
+      <rect x="82" y="26" width="26" height="18" rx="3" fill="#7C3AED"/>
+      <rect x="114" y="26" width="26" height="18" rx="3" fill="#F1F5F9"/>
+      <rect x="18" y="50" width="26" height="18" rx="3" fill="#F1F5F9"/>
+      <rect x="50" y="50" width="26" height="18" rx="3" fill="#A78BFA"/>
+      <rect x="82" y="50" width="26" height="18" rx="3" fill="#F1F5F9"/>
+      <rect x="114" y="50" width="26" height="18" rx="3" fill="#EDE9FE"/>
+      <rect x="18" y="74" width="60" height="12" rx="3" fill="#E2E8F0"/>
+      <rect x="84" y="74" width="56" height="12" rx="3" fill="#DDD6FE"/>
+    </g>
+  </g>
+
+  <!-- Isometric Laptop Base & Screen -->
+  <g>
+    <polygon points="74,178 192,112 318,185 200,251" fill="#0F172A" opacity="0.14"/>
+    <polygon points="74,174 200,247 318,181 318,187 200,253 74,180" fill="#94A3B8"/>
+    <polygon points="74,174 192,108 318,181 200,247" fill="url(#win-f-c)" stroke="#CBD5E1" stroke-width="1"/>
+    <polygon points="122,168 184,133 274,185 212,220" fill="#E2E8F0"/>
+    <g fill="#CBD5E1">
+      <polygon points="134,167 156,154 166,160 144,173"/>
+      <polygon points="160,152 182,139 192,145 170,158"/>
+      <polygon points="150,176 172,163 182,169 160,182"/>
+      <polygon points="176,161 198,148 208,154 186,167"/>
+      <polygon points="202,166 226,152 236,158 212,172"/>
+      <polygon points="182,190 220,168 232,175 194,197"/>
+    </g>
+    <g transform="translate(170 68) matrix(0.866 0.5 0 1 0 0)">
+      <rect x="0" y="0" width="144" height="92" rx="6" fill="#CBD5E1"/>
+      <rect x="6" y="7" width="132" height="78" rx="3" fill="#1E293B"/>
+    </g>
+  </g>
+
+  <!-- Front Isometric Editorial Brief Window -->
+  <g transform="translate(134 44) matrix(0.866 0.5 0 1 0 0)">
+    <rect x="0" y="0" width="152" height="102" rx="6" fill="url(#win-f-c)" stroke="#CBD5E1" stroke-width="0.8"/>
+    <circle cx="10" cy="8.5" r="2" fill="#FFFFFF"/>
+    <circle cx="17" cy="8.5" r="2" fill="#FFFFFF"/>
+    <circle cx="24" cy="8.5" r="2" fill="#FFFFFF"/>
+    <rect x="8" y="17" width="136" height="76" rx="4" fill="#FFFFFF"/>
+    <!-- Hero Image Block + Article Lines -->
+    <rect x="16" y="25" width="46" height="36" rx="5" fill="#EDE9FE"/>
+    <circle cx="39" cy="43" r="10" fill="#8B5CF6"/>
+    <rect x="70" y="27" width="66" height="7" rx="3.5" fill="#1E293B"/>
+    <rect x="70" y="40" width="54" height="5" rx="2.5" fill="#94A3B8"/>
+    <rect x="70" y="50" width="62" height="5" rx="2.5" fill="#CBD5E1"/>
+    <rect x="16" y="70" width="42" height="12" rx="6" fill="#7C3AED"/>
+    <rect x="64" y="70" width="72" height="5" rx="2.5" fill="#94A3B8"/>
+    <rect x="64" y="79" width="50" height="4" rx="2" fill="#CBD5E1"/>
+  </g>
+
+  <!-- Floating Topic Cluster Card (Left) + Connector -->
+  <g stroke="#CBD5E1" stroke-width="1.2" fill="none">
+    <polyline points="92,78 122,62 122,120"/>
+    <circle cx="92" cy="78" r="2.5" fill="#8B5CF6" stroke="none"/>
+  </g>
+  <g transform="translate(54 62) matrix(0.866 -0.5 0 1 0 0)">
+    <rect x="0" y="0" width="42" height="28" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="6" y="6" width="18" height="4.5" rx="2" fill="#7C3AED"/>
+    <rect x="6" y="14" width="30" height="3.5" rx="1.75" fill="#94A3B8"/>
+    <rect x="6" y="20" width="24" height="3.5" rx="1.75" fill="#CBD5E1"/>
+  </g>
+
+  <!-- Giant Extruded 3D Purple Document Stack & Pen Centerpiece -->
+  <g transform="translate(154 150)">
+    <!-- Back Isometric Document -->
+    <g transform="translate(-14 -10) matrix(0.866 0.5 0 1 0 0)">
+      <rect x="4" y="-4" width="66" height="82" rx="7" fill="url(#cnt-side)"/>
+      <rect x="0" y="0" width="66" height="82" rx="7" fill="url(#cnt-accent)"/>
+      <rect x="11" y="14" width="34" height="6" rx="3" fill="#FFFFFF"/>
+      <rect x="11" y="27" width="44" height="4.5" rx="2.25" fill="#EDE9FE"/>
+      <rect x="11" y="37" width="40" height="4.5" rx="2.25" fill="#DDD6FE"/>
+      <rect x="11" y="47" width="44" height="4.5" rx="2.25" fill="#EDE9FE"/>
+      <rect x="11" y="60" width="28" height="10" rx="5" fill="#FFFFFF"/>
+    </g>
+    <!-- Floating 3D Checkmark Badge -->
+    <circle cx="48" cy="18" r="16" fill="#047857" transform="translate(3 2)"/>
+    <circle cx="48" cy="18" r="16" fill="#10B981"/>
+    <path d="M41,18 L46,23 L56,12" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Floating Mini Topic Card (Bottom Left) -->
+  <g transform="translate(70 228)">
+    <polygon points="0,16 38,-2 68,14 30,32" fill="#94A3B8"/>
+    <polygon points="0,13 38,-5 68,11 30,29" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+    <polygon points="10,13 34,2 44,7 20,18" fill="#8B5CF6"/>
+    <polygon points="22,19 50,6 56,9 28,22" fill="#CBD5E1"/>
+  </g>
+
+  <!-- Isometric Progress Donut Rings -->
+  <g transform="translate(60 162) scale(1 0.58)">
+    <circle cx="0" cy="0" r="23" fill="none" stroke="#CBD5E1" stroke-width="7"/>
+    <circle cx="0" cy="0" r="23" fill="none" stroke="#7C3AED" stroke-width="7" stroke-dasharray="112 145" stroke-linecap="round" transform="rotate(-70)"/>
+    <text x="0" y="5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#64748B">78%</text>
+  </g>
+  <g transform="translate(274 248) scale(1 0.58)">
+    <circle cx="0" cy="0" r="22" fill="none" stroke="#CBD5E1" stroke-width="7"/>
+    <circle cx="0" cy="0" r="22" fill="none" stroke="#A78BFA" stroke-width="7" stroke-dasharray="106 140" stroke-linecap="round" transform="rotate(20)"/>
+    <text x="0" y="5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#64748B">ROI</text>
+  </g>
 </svg>

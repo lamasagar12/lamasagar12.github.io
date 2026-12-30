@@ -106,15 +106,16 @@ html.light .hero-avatar-ring {
 }
 .hero-tool-ring li {
   position: absolute;
-  width: clamp(42px, 13vw, 56px);
+  width: clamp(38px, 11vw, 48px);
   aspect-ratio: 1;
   display: grid;
   place-items: center;
   translate: -50% -50%;
+  background: transparent;
 }
 .hero-tool-ring img {
-  width: 70%;
-  height: 70%;
+  width: 78%;
+  height: 78%;
   object-fit: contain;
   animation: spinReverse 28s linear infinite;
   will-change: transform;
@@ -123,20 +124,25 @@ html.light .hero-avatar-ring {
 .hero-tool-ring:hover img {
   animation-play-state: paused;
 }
-.hero-tool-ring img[alt="Google Search Console"] { object-fit:cover; object-position:left; }
-.hero-tool-ring img[alt="ChatGPT"] { color-scheme:dark; }
-html.light .hero-tool-ring img[alt="ChatGPT"] { color-scheme:light; }
-.hero-tool-ring li:nth-child(1) { left: 25%; top: 6.7%; }
-.hero-tool-ring li:nth-child(2) { left: 75%; top: 6.7%; }
-.hero-tool-ring li:nth-child(3) { left: 100%; top: 50%; }
-.hero-tool-ring li:nth-child(4) { left: 75%; top: 93.3%; }
-.hero-tool-ring li:nth-child(5) { left: 25%; top: 93.3%; }
-.hero-tool-ring li:nth-child(6) { left: 0%; top: 50%; }
+.hero-tool-ring img[alt="Google Search Console"] { object-fit: cover; object-position: left; }
+.hero-tool-ring img[alt="ChatGPT"] { color-scheme: dark; }
+html.light .hero-tool-ring img[alt="ChatGPT"] { color-scheme: light; }
+.hero-tool-ring img[alt="Screaming Frog"] { filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.75)); }
+html.light .hero-tool-ring img[alt="Screaming Frog"] { filter: none; }
+.hero-tool-ring li:nth-child(1) { left: 50%; top: 0%; }
+.hero-tool-ring li:nth-child(2) { left: 82.14%; top: 11.7%; }
+.hero-tool-ring li:nth-child(3) { left: 99.24%; top: 41.32%; }
+.hero-tool-ring li:nth-child(4) { left: 93.3%; top: 75%; }
+.hero-tool-ring li:nth-child(5) { left: 67.1%; top: 96.98%; }
+.hero-tool-ring li:nth-child(6) { left: 32.9%; top: 96.98%; }
+.hero-tool-ring li:nth-child(7) { left: 6.7%; top: 75%; }
+.hero-tool-ring li:nth-child(8) { left: 0.76%; top: 41.32%; }
+.hero-tool-ring li:nth-child(9) { left: 17.86%; top: 11.7%; }
 @media(max-width:380px) {
   #home .relative:has(> .hero-tool-ring) { width:78vw; height:78vw; }
 }
 /* Content stays visible if scripts or observers are unavailable. */
-.skill-bar { transform-origin: left; }
+
 
 .service-card,
 .project-card {
@@ -257,23 +263,6 @@ html.light .hero-tool-ring img[alt="ChatGPT"] { color-scheme:light; }
   .tools-marquee-group[aria-hidden="true"] {
     display: none;
   }
-}
-
-.filter-btn {
-  padding: 0.5rem 1rem;
-  border-radius: 9999px;
-  font-size: 0.875rem;
-  font-weight: 500;
-  background: rgba(17, 34, 64, 0.8);
-  color: #cbd5e1;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  transition: all 0.2s ease;
-}
-.filter-btn:hover,
-.filter-btn.active {
-  background: #1d4ed8;
-  color: #ffffff;
-  border-color: #3b82f6;
 }
 
 /* Loading experience card animations */
@@ -907,19 +896,6 @@ html.light .timeline-line {
 }
 
 /* Filter buttons */
-html.light .filter-btn {
-  background: rgba(255, 255, 255, 0.88);
-  color: #334155;
-  border-color: rgba(14, 116, 144, 0.18);
-}
-
-html.light .filter-btn:hover,
-html.light .filter-btn.active {
-  background: #0284c7;
-  color: #ffffff;
-  border-color: #0284c7;
-}
-
 /* Form controls */
 html.light input,
 html.light select,
@@ -1153,9 +1129,10 @@ section[id], main { scroll-margin-top: 65px; }
 }
 
 .service-scene {
-  width: min(100%, 288px);
+  width: min(100%, 236px);
   height: auto;
   margin: 0 auto 1rem;
+  display: block;
 }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   .service-scene { transition: transform .32s ease-out; }
@@ -1213,8 +1190,7 @@ header a[aria-current][href="#contact"] { text-decoration-color:currentColor; }
 .trust-signal-card {
   position: relative;
 }
-.project-frame,
-.skill-image-frame {
+.project-frame {
   border-radius: .85rem;
   overflow: hidden;
   margin-bottom: 1.2rem;
@@ -1222,15 +1198,13 @@ header a[aria-current][href="#contact"] { text-decoration-color:currentColor; }
   background: rgba(15, 23, 42, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
-.project-image,
-.skill-image {
+.project-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
-html.light .project-frame,
-html.light .skill-image-frame {
+html.light .project-frame {
   background: #e2e8f0;
   border-color: rgba(15, 23, 42, 0.08);
 }
@@ -1336,6 +1310,407 @@ html.light .approach-step.is-complete .approach-step-btn {
 html.light #approachStatus {
   color: #0f172a;
 }
+
+/* Free SEO Audit CTA Banner & WhatsApp CTA */
+.cta-banner {
+  background: linear-gradient(135deg, rgba(17, 34, 64, 0.92) 0%, rgba(29, 78, 216, 0.24) 55%, rgba(14, 165, 233, 0.16) 100%);
+  backdrop-filter: blur(12px);
+}
+@media (min-width: 640px) {
+  .cta-banner { padding: 2.75rem 2.5rem; }
+}
+.whatsapp-cta-btn {
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #6ee7b7;
+}
+.whatsapp-cta-btn:hover {
+  background: #059669;
+  border-color: #10b981;
+  color: #ffffff;
+}
+html.light .cta-banner {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(224, 242, 254, 0.92) 60%, rgba(219, 234, 254, 0.9) 100%);
+  border-color: rgba(2, 132, 199, 0.28);
+}
+html.light .whatsapp-cta-btn {
+  background: #ecfdf5;
+  border-color: #10b981;
+  color: #047857;
+}
+html.light .whatsapp-cta-btn:hover {
+  background: #059669;
+  color: #ffffff;
+}
+.hero-proof-list {
+  column-gap: 1.25rem;
+  row-gap: 0.5rem;
+}
+
+/* Education & Licenses/Certifications Layout */
+.edu-cert-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+@media (min-width: 1024px) {
+  .edu-cert-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+.cert-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.875rem;
+}
+@media (min-width: 640px) {
+  .cert-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.cert-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-radius: 0.875rem;
+  background: rgba(10, 22, 40, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.cert-card:hover {
+  border-color: rgba(96, 165, 250, 0.45);
+  transform: translateY(-2px);
+}
+html.light .cert-card {
+  background: rgba(240, 249, 255, 0.78);
+  border-color: rgba(14, 116, 144, 0.16);
+}
+html.light .cert-card:hover {
+  border-color: rgba(2, 132, 199, 0.48);
+}
+
+/* Collapsible Expandable Details (More Projects & Education/Certifications/Tools) */
+.expand-details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.expand-details > summary::-webkit-details-marker {
+  display: none;
+}
+.expand-summary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.8rem 1.4rem;
+  border-radius: 0.875rem;
+  background: rgba(17, 34, 64, 0.82);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  color: #e2e8f0;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+.expand-summary-btn:hover {
+  border-color: rgba(56, 189, 248, 0.7);
+  background: rgba(37, 99, 235, 0.16);
+  transform: translateY(-1px);
+}
+.expand-details[open] .expand-chevron {
+  transform: rotate(180deg);
+}
+.expand-chevron {
+  transition: transform 0.22s ease;
+}
+html.light .expand-summary-btn {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(2, 132, 199, 0.32);
+  color: #0c1a33;
+  box-shadow: 0 8px 20px -12px rgba(14, 116, 144, 0.22);
+}
+html.light .expand-summary-btn:hover {
+  border-color: #0284c7;
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+/* Modern Horizontal Projects Slider */
+.projects-counter {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #93c5fd;
+  padding: 0.45rem 0.8rem;
+  border-radius: 9999px;
+  background: rgba(37, 99, 235, 0.14);
+  border: 1px solid rgba(96, 165, 250, 0.28);
+}
+.projects-nav-btn {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(17, 34, 64, 0.88);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+.projects-nav-btn:hover:not(:disabled) {
+  background: #2563eb;
+  border-color: #60a5fa;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+.projects-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.projects-slider-shell {
+  position: relative;
+}
+.projects-slider-track {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 0.25rem 0.125rem 0.75rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  cursor: grab;
+}
+.projects-slider-track::-webkit-scrollbar {
+  display: none;
+}
+.projects-slider-track.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  user-select: none;
+}
+.project-slide {
+  flex: 0 0 86%;
+  scroll-snap-align: start;
+}
+@media (min-width: 640px) {
+  .projects-slider-track {
+    gap: 1.5rem;
+  }
+  .project-slide {
+    flex: 0 0 calc(50% - 0.75rem);
+  }
+}
+@media (min-width: 1024px) {
+  .project-slide {
+    flex: 0 0 calc(33.333% - 1rem);
+  }
+}
+.project-slide-index {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  background: rgba(6, 16, 31, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #e0f2fe;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+.projects-slider-footer {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.projects-progress-track {
+  flex: 1 1 180px;
+  max-width: 260px;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.22);
+  overflow: hidden;
+}
+.projects-progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #2563eb, #38bdf8);
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.projects-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.projects-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.38);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+.projects-dot.is-active {
+  width: 1.65rem;
+  background: linear-gradient(90deg, #2563eb, #38bdf8);
+}
+html.light .projects-counter {
+  background: rgba(2, 132, 199, 0.1);
+  border-color: rgba(2, 132, 199, 0.28);
+  color: #0369a1;
+}
+html.light .projects-nav-btn {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(14, 116, 144, 0.22);
+  color: #0c1a33;
+  box-shadow: 0 6px 16px -10px rgba(14, 116, 144, 0.25);
+}
+html.light .projects-nav-btn:hover:not(:disabled) {
+  background: #0284c7;
+  border-color: #0284c7;
+  color: #ffffff;
+}
+html.light .project-slide-index {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(2, 132, 199, 0.25);
+  color: #0369a1;
+}
+html.light .projects-progress-track {
+  background: rgba(14, 116, 144, 0.16);
+}
+html.light .projects-dot {
+  background: rgba(14, 116, 144, 0.25);
+}
+html.light .projects-dot.is-active {
+  background: linear-gradient(90deg, #0369a1, #0284c7);
+}
+
+/* Extra Skills (Apart from SEO) */
+.extra-skills-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+@media (min-width: 768px) {
+  .extra-skills-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.extra-skill-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.2rem;
+  border-radius: 1rem;
+  background: rgba(10, 22, 40, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.extra-skill-card:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+  transform: translateY(-2px);
+}
+.extra-skill-logo {
+  width: 3.75rem;
+  height: 3.75rem;
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem;
+  flex-shrink: 0;
+  box-shadow: 0 8px 18px -8px rgba(2, 8, 23, 0.4);
+}
+.extra-skill-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+html.light .extra-skill-card {
+  background: rgba(240, 249, 255, 0.8);
+  border-color: rgba(14, 116, 144, 0.16);
+}
+html.light .extra-skill-card:hover {
+  border-color: rgba(2, 132, 199, 0.5);
+}
+html.light .extra-skill-logo {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(14, 116, 144, 0.14);
+  box-shadow: 0 8px 16px -10px rgba(14, 116, 144, 0.22);
+}
+
+/* Logo-Only Tools Marquee Tiles */
+.tool-logo-tile {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 1.05rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 20px -10px rgba(2, 8, 23, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem;
+  flex-shrink: 0;
+  transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+.tool-logo-tile:hover {
+  transform: translateY(-3px) scale(1.05);
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(56, 189, 248, 0.65);
+  box-shadow: 0 12px 24px -10px rgba(37, 99, 235, 0.45);
+}
+.tool-logo-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.tool-logo-tile img[alt="Google Search Console"] {
+  object-fit: cover;
+  object-position: left;
+}
+.tool-logo-tile img[alt="Semrush"],
+.tool-logo-tile img[alt="Ahrefs"] {
+  border-radius: 0.55rem;
+  object-fit: cover;
+}
+.tool-logo-tile img[alt="ChatGPT"] {
+  color-scheme: dark;
+}
+html.light .tool-logo-tile img[alt="ChatGPT"] {
+  color-scheme: light;
+}
+.tool-logo-tile img[alt="Screaming Frog"] {
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.7));
+}
+html.light .tool-logo-tile img[alt="Screaming Frog"] {
+  filter: none;
+}
+html.light .tool-logo-tile {
+  background: rgba(255, 255, 255, 0.48);
+  border-color: rgba(14, 116, 144, 0.14);
+  box-shadow: 0 8px 18px -10px rgba(14, 116, 144, 0.18);
+}
+html.light .tool-logo-tile:hover {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: #0284c7;
+}
 @media (prefers-reduced-motion:no-preference) {
   #home .reveal:has(> h1) > * {
     animation:portfolio-rise .54s cubic-bezier(.22,1,.36,1) backwards;
@@ -1351,10 +1726,9 @@ html.light #approachStatus {
   #contactForm [aria-busy] svg { animation:spinSlow .7s linear infinite; }
   :is(button,a) { transition-duration:.18s; }
   :is(button,a):active { scale:.98; }
-  .tool-logo-box img, .project-image, .skill-image { transition:transform .28s ease-out; }
+  .tool-logo-box img, .project-image { transition:transform .28s ease-out; }
   @media (hover:hover) {
-    .project-card:is(:hover,:focus-within) .project-image,
-    .skill-card:is(:hover,:focus-within) .skill-image { transform:scale(1.035); }
+    .project-card:is(:hover,:focus-within) .project-image { transform:scale(1.035); }
     .tool-card:hover .tool-logo-box img { transform:scale(1.08); }
     #backTop:hover { transform:translateY(-3px); }
   }
@@ -1370,4 +1744,16 @@ html.light #approachStatus {
   .night-sky,.day-sky { transition:opacity .24s ease; }
   .cloud,.night-moon-halo,.sun-rays,.sun-bloom,.orb,.dot-grid { animation:none; }
   #mobileMenu:not(.hidden) { overscroll-behavior:contain; }
+}
+
+/* Keep older external links working without introducing extra layout boxes. */
+.legacy-target { position:absolute; width:1px; height:1px; scroll-margin-top:10rem; }
+#tools { scroll-margin-top:5rem; }
+.project-slide { min-width:0; }
+.projects-dot { position:relative; }
+.projects-dot::after { content:""; position:absolute; inset:-8px -3px; }
+.view-project-btn { align-self:flex-start; }
+html.light body:has(.case-page) { background:#eff6ff !important; }
+@media (prefers-reduced-motion:reduce) {
+  .projects-slider-track, .tools-marquee { scroll-behavior:auto; }
 }

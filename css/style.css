@@ -57,11 +57,15 @@ html, body, .font-sans, .font-display {
 }
 
 .animate-spin-slow {
-  animation: spinSlow 24s linear 1;
+  animation: spinSlow 28s linear infinite;
 }
 @keyframes spinSlow {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
+}
+@keyframes spinReverse {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
 }
 
 .hero-avatar-ring {
@@ -94,26 +98,40 @@ html.light .hero-avatar-ring {
   background: transparent !important;
 }
 
-.hero-tool-ring { position:absolute; inset:0; }
-.hero-tool-ring li {
-  position:absolute;
-  width:clamp(42px, 13vw, 56px);
-  aspect-ratio:1;
-  display:grid;
-  place-items:center;
-  translate:-50% -50%;
-
+.hero-tool-ring {
+  position: absolute;
+  inset: 0;
+  animation: spinSlow 28s linear infinite;
+  will-change: transform;
 }
-.hero-tool-ring img { width:70%; height:70%; object-fit:contain; }
+.hero-tool-ring li {
+  position: absolute;
+  width: clamp(42px, 13vw, 56px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  translate: -50% -50%;
+}
+.hero-tool-ring img {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+  animation: spinReverse 28s linear infinite;
+  will-change: transform;
+}
+.hero-tool-ring:hover,
+.hero-tool-ring:hover img {
+  animation-play-state: paused;
+}
 .hero-tool-ring img[alt="Google Search Console"] { object-fit:cover; object-position:left; }
 .hero-tool-ring img[alt="ChatGPT"] { color-scheme:dark; }
 html.light .hero-tool-ring img[alt="ChatGPT"] { color-scheme:light; }
-.hero-tool-ring li:nth-child(1) { left:24%; top:6%; }
-.hero-tool-ring li:nth-child(2) { left:76%; top:6%; }
-.hero-tool-ring li:nth-child(3) { left:100%; top:50%; }
-.hero-tool-ring li:nth-child(4) { left:76%; top:95%; }
-.hero-tool-ring li:nth-child(5) { left:24%; top:95%; }
-.hero-tool-ring li:nth-child(6) { left:0; top:50%; }
+.hero-tool-ring li:nth-child(1) { left: 25%; top: 6.7%; }
+.hero-tool-ring li:nth-child(2) { left: 75%; top: 6.7%; }
+.hero-tool-ring li:nth-child(3) { left: 100%; top: 50%; }
+.hero-tool-ring li:nth-child(4) { left: 75%; top: 93.3%; }
+.hero-tool-ring li:nth-child(5) { left: 25%; top: 93.3%; }
+.hero-tool-ring li:nth-child(6) { left: 0%; top: 50%; }
 @media(max-width:380px) {
   #home .relative:has(> .hero-tool-ring) { width:78vw; height:78vw; }
 }

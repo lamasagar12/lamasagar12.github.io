@@ -1141,9 +1141,44 @@ header a[aria-current][href="#contact"] { text-decoration-color:currentColor; }
 #toast.toast-error { background:#b91c1c; color:white; }
 #toast { bottom:76px; transition:opacity .22s,transform .22s, visibility .22s; }
 #toast.opacity-0 { transform:translateY(8px); }
-#about .text-2xl { font-variant-numeric:tabular-nums; }
-.project-frame { border-radius:.85rem; overflow:hidden; margin-bottom:1.2rem; }
-.project-image { width:100%; height:auto; }
+#trust-signals { padding-block: 2rem; }
+@media (min-width: 640px) {
+  #trust-signals { padding-block: 2.5rem; }
+}
+#trust-signals .text-2xl { font-variant-numeric:tabular-nums; }
+.trust-signals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 1024px) {
+  .trust-signals-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.trust-signal-card {
+  position: relative;
+}
+.project-frame,
+.skill-image-frame {
+  border-radius: .85rem;
+  overflow: hidden;
+  margin-bottom: 1.2rem;
+  aspect-ratio: 16 / 9;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.project-image,
+.skill-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+html.light .project-frame,
+html.light .skill-image-frame {
+  background: #e2e8f0;
+  border-color: rgba(15, 23, 42, 0.08);
+}
 .tools-marquee .tool-slide-card { max-width:calc(100vw - 2rem); }
 
 /* HyperUI Progress Stepper for How I Approach SEO */
@@ -1261,9 +1296,10 @@ html.light #approachStatus {
   #contactForm [aria-busy] svg { animation:spinSlow .7s linear infinite; }
   :is(button,a) { transition-duration:.18s; }
   :is(button,a):active { scale:.98; }
-  .tool-logo-box img, .project-image { transition:transform .28s ease-out; }
+  .tool-logo-box img, .project-image, .skill-image { transition:transform .28s ease-out; }
   @media (hover:hover) {
-    .project-card:is(:hover,:focus-within) .project-image { transform:scale(1.035); }
+    .project-card:is(:hover,:focus-within) .project-image,
+    .skill-card:is(:hover,:focus-within) .skill-image { transform:scale(1.035); }
     .tool-card:hover .tool-logo-box img { transform:scale(1.08); }
     #backTop:hover { transform:translateY(-3px); }
   }

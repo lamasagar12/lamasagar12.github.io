@@ -96,7 +96,7 @@ if ('IntersectionObserver' in window) {
       if (!entry.isIntersecting) continue;
       const el = entry.target;
       observer.unobserve(el);
-      if (el.matches('#about .text-2xl')) {
+      if (el.matches('#trust-signals .text-2xl')) {
         countUp(el);
         continue;
       }
@@ -106,8 +106,8 @@ if ('IntersectionObserver' in window) {
       enter(el, Math.min(index, 3) * 65);
     }
   }, {rootMargin:'0px 0px -4% 0px'});
-  document.querySelectorAll('.reveal:not(#home *), #about .text-2xl').forEach(el => {
-    if (el.matches('#skills .grid, #tools .space-y-5, #approach .approach-steps, #why-me .grid')) {
+  document.querySelectorAll('.reveal:not(#home *), #trust-signals .text-2xl').forEach(el => {
+    if (el.matches('#trust-signals .trust-signals-grid, #skills .grid, #tools .space-y-5, #approach .approach-steps, #why-me .grid')) {
       for (const item of el.children) observer.observe(item);
     } else observer.observe(el);
   });
